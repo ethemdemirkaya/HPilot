@@ -1784,11 +1784,8 @@ fn settings(ui: &mut Ui, b: Rect, s: &mut State) {
         t("Bildirimler", "Notifications"),
         ""
     );
-    let v = [
-        t("Windows ile aynı", "Same as Windows"),
-        "Türkçe",
-        "English",
-    ][s.cfg.language as usize];
+    let chosen = super::LANGUAGES.iter().find(|l| l.code == s.cfg.language);
+    let v = chosen.map_or(t("Windows ile aynı", "Same as Windows"), |l| l.name);
     choice!("language", MenuKind::Language, t("Dil", "Language"), "", v);
     let v = theme_labels()[s.cfg.theme as usize];
     choice!("theme", MenuKind::Theme, t("Tema", "Theme"), "", v);
@@ -2260,9 +2257,14 @@ fn panel_sliders(ui: &mut Ui, s: &mut State, b: Rect) {
     }
     for i in 0..2 {
         let r = rect(b.x, b.y + i as f32 * 32.0, b.w, 28.0);
-        let name = [t("İşlemci fanı", "CPU fan"), t("GPU fanı", "GPU fan")][i];
+        // Short and the same in every language, so that it always fits.
+        let name = ["CPU", "GPU"][i];
         let ink = if held { p.text } else { p.muted };
-        ui.c.text(rect(r.x, r.y, 86.0, r.h), name, Style::new(12.5, ink));
+        ui.c.text(
+            rect(r.x, r.y, 40.0, r.h),
+            name,
+            Style::new(12.5, ink).bold(),
+        );
         let value = if s.manual[i] >= hi {
             "MAX".to_owned()
         } else {
@@ -2277,7 +2279,7 @@ fn panel_sliders(ui: &mut Ui, s: &mut State, b: Rect) {
             color.alpha(0.45)
         };
         let wid = id("p-manual", i);
-        let track = rect(r.x + 88.0, r.y, r.w - 146.0, r.h);
+        let track = rect(r.x + 44.0, r.y, r.w - 102.0, r.h);
         let moved = ui.slider(wid, track, s.manual[i] as f32, lo as f32, hi as f32, color);
         if let Some(n) = moved {
             s.manual[i] = n as u8;
