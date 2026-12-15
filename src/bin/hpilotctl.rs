@@ -21,6 +21,7 @@ USAGE (from an elevated terminal)
 
   hpilotctl fan auto [MODE]          Firmware control (Default, Performance, Cool, ...)
   hpilotctl fan max on|off           Maximum fan speed
+  hpilotctl fan off on|off           Stop the fans (EC driver needed)
   hpilotctl fan set CPU GPU          Fan levels x100 rpm; reverts after 120 s
   hpilotctl fan table                Firmware fan table
   hpilotctl fan table F1,F2,T ...    Replace it (no effect on most laptops)
@@ -131,6 +132,7 @@ fn run(args: &[&str]) -> Res {
             hw.set_mode(mode)
         }
         ["fan", "max", v] => hw.set_max(flag(v)?),
+        ["fan", "off", v] => hw.set_off(flag(v)?),
         ["fan", "set", a, b] => {
             let v = [number(a)?, number(b)?];
             if v.iter().any(|v| *v > 70) {

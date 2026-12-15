@@ -54,7 +54,7 @@ pub fn control_label(c: &Control) -> String {
                 l[1] as u32 * 100
             )
         }
-        Control::Max => t("En yüksek hız", "Full speed").into(),
+        Control::Max => "MAX".into(),
         Control::Off => t("Kapalı", "Off").into(),
     }
 }
@@ -523,18 +523,28 @@ fn fan_gauge(ui: &mut Ui, r: Rect, name: &str, v: u16, max: u8, i: usize, contro
 
 /// Automatic, up to three programs, full speed; and which one is active.
 fn quick_choices(s: &State) -> (Vec<Control>, Option<usize>) {
+    // Stopping the fans needs the EC; then there is room for one program less.
+    let can_stop = s
+        .snap
+        .info
+        .as_ref()
+        .is_some_and(|i| i.driver != Driver::None);
+    let room = if can_stop { 2 } else { 3 };
     let mut programs: Vec<&str> = s.cfg.programs.iter().map(|p| p.name.as_str()).collect();
     // Keep the running program in view even if it is not among the first.
     if let Control::Program(n) = &s.snap.control
         && let Some(i) = programs.iter().position(|p| p == n)
-        && i > 2
+        && i >= room
     {
-        programs.swap(2, i);
+        programs.swap(room - 1, i);
     }
-    programs.truncate(3);
+    programs.truncate(room);
     let mut all = vec![Control::Auto(MODE_DEFAULT)];
     all.extend(programs.into_iter().map(|p| Control::Program(p.to_owned())));
     all.push(Control::Max);
+    if can_stop {
+        all.push(Control::Off);
+    }
     let sel = match &s.snap.control {
         Control::Auto(_) => Some(0),
         c => all.iter().position(|a| a == c),
@@ -550,7 +560,8 @@ pub fn quick_pick(s: &mut State, i: usize) {
 pub fn control_short(c: &Control) -> String {
     match c {
         Control::Auto(_) => t("Otomatik", "Automatic").into(),
-        Control::Max => t("En yüksek", "Full speed").into(),
+        Control::Max => "MAX".into(),
+        Control::Off => t("Kapalı", "Off").into(),
         c => control_label(c),
     }
 }
@@ -576,7 +587,7 @@ fn fans(ui: &mut Ui, b: Rect, s: &mut State) {
         t("Otomatik", "Automatic"),
         t("Program", "Program"),
         t("Sabit", "Constant"),
-        t("En yüksek", "Full speed"),
+        "MAX",
     ];
     if driver {
         items.push(t("Kapalı", "Off"));
@@ -786,7 +797,7 @@ fn fan_manual(ui: &mut Ui, b: Rect, s: &mut State, now: [u8; 2]) {
         );
         let v = s.manual[i];
         let value = if v >= s.cfg.fan_max {
-            t("Tam hız", "Full").to_owned()
+            "MAX".to_owned()
         } else {
             format!("{} rpm", rpm(v as u16 * 100))
         };
@@ -2253,7 +2264,7 @@ fn panel_sliders(ui: &mut Ui, s: &mut State, b: Rect) {
         let ink = if held { p.text } else { p.muted };
         ui.c.text(rect(r.x, r.y, 86.0, r.h), name, Style::new(12.5, ink));
         let value = if s.manual[i] >= hi {
-            t("Tam", "Full").to_owned()
+            "MAX".to_owned()
         } else {
             rpm(s.manual[i] as u16 * 100)
         };
