@@ -702,13 +702,13 @@ impl Core {
             }
             // The top of the slider means as fast as the fan can go.
             Control::Manual(l) => {
-                let top = self.cfg.fan_max;
-                (l.map(|v| if v >= top { FULL } else { v }), None)
+                let (top, full) = (self.cfg.fan_max, self.full_level());
+                (l.map(|v| if v >= top { full } else { v }), None)
             }
             Control::Max => {
                 self.check_full(hal);
                 // The firmware allows a few hundred rpm more in this mode.
-                ([FULL; 2], Some(MODE_PERFORMANCE))
+                ([self.full_level(); 2], Some(MODE_PERFORMANCE))
             }
             Control::Off if hottest.is_none_or(|t| t >= 75) => {
                 self.fail("too hot for stopped fans, back to automatic".into());
@@ -750,12 +750,27 @@ impl Core {
         }
     }
 
+    /// Boards that lock up at full duty stay at the configured top speed.
+    fn freeze_risk(&self) -> bool {
+        let s = self.state();
+        s.info
+            .as_ref()
+            .is_some_and(|i| crate::hal::max_fan_freezes(&i.board))
+    }
+    fn full_level(&self) -> u8 {
+        if self.freeze_risk() {
+            self.cfg.fan_max
+        } else {
+            FULL
+        }
+    }
+
     /// Falls back to the firmware's switch if the fans did not speed up.
     fn check_full(&mut self, hal: &mut dyn Hal) {
         if self.full_since.is_some_and(|t| t.elapsed() > SPIN_UP) {
             self.full_since = None;
             let level = hal.fans().level;
-            if level[0].max(level[1]) < self.cfg.fan_max / 5 * 4 {
+            if !self.freeze_risk() && level[0].max(level[1]) < self.cfg.fan_max / 5 * 4 {
                 self.full_by_switch = true;
                 self.refreshed = None;
             }

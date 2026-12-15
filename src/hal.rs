@@ -98,6 +98,16 @@ fn is_s_series(board: &str) -> bool {
         && (LEGACY_MODE_BOARDS.contains(&board) || CURRENT_MODE_BOARDS.contains(&board))
 }
 
+/// Boards whose fan controller can lock up, until a reboot, when driven to
+/// full duty. Collected by OmenMon-Reborn (`FanArray.HasMaxFanFreeze`).
+const MAX_FAN_FREEZE: &[&str] = &[
+    "8C30", "8D07", "8BAD", "8E35", "8C77", "88F4", "8748", "8A50", "8A4F", "8C9C", "8BAB", "8BD4",
+    "8D3F", "8600", "8BC2", "8E41", "8D24", "8902", "88FD", "878A", "8A3D", "8C3F", "8E5C",
+];
+pub fn max_fan_freezes(board: &str) -> bool {
+    MAX_FAN_FREEZE.contains(&board)
+}
+
 pub struct Laptop {
     bios: Bios,
     ec: Option<Ec>,
