@@ -1,0 +1,28 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - shell: pwsh
+        run: |
+          New-Item -ItemType Directory dist | Out-Null
+          Copy-Item target/release/hpilot.exe, target/release/hpilotctl.exe, scripts/*.ps1, LICENSE.md, README.md dist
+          Compress-Archive dist/* HPilot-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HPilot-x64
+          path: HPilot-x64.zip
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: gh release create ${{ github.ref_name }} HPilot-x64.zip --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
