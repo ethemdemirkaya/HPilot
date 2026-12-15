@@ -104,13 +104,7 @@ impl Image {
         for (d, p) in s.pixels().iter_mut().zip(&self.px) {
             // Icons want straight alpha.
             let a = p >> 24;
-            let un = |c: u32| {
-                if a == 0 {
-                    0
-                } else {
-                    ((c & 255) * 255 / a).min(255)
-                }
-            };
+            let un = |c: u32| ((c & 255) * 255).checked_div(a).map_or(0, |v| v.min(255));
             *d = a << 24 | un(p >> 16) << 16 | un(p >> 8) << 8 | un(*p);
         }
         unsafe {
