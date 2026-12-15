@@ -10,5 +10,6 @@ pub mod ec;
 pub mod engine;
 pub mod hal;
 pub mod import;
+pub mod log;
 pub mod os;
 pub mod ui;

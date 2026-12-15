@@ -11,7 +11,7 @@ use std::time::{Duration, Instant};
 use crate::bios::{Colors, ComGuard};
 use crate::config::{Config, GpuLevel, MODE_DEFAULT, MODE_PERFORMANCE};
 use crate::curve::{self, Lag};
-use crate::hal::{Demo, Hal, Info, Laptop, gpu_level};
+use crate::hal::{Demo, Hal, Info, Laptop, Logged, gpu_level};
 use crate::os::{self, Power};
 
 /// Who decides how fast the fans spin.
@@ -175,7 +175,7 @@ fn run(cfg: Config, demo: bool, rx: Receiver<Cmd>, shared: Shared, notify: impl 
         if demo {
             Ok(Box::new(Demo::default()))
         } else {
-            Ok(Box::new(Laptop::open()?))
+            Ok(Box::new(Logged(Laptop::open()?)))
         }
     };
     let mut hal = match open() {
@@ -343,6 +343,7 @@ impl Core {
         lock(&self.shared)
     }
     fn fail(&self, e: String) {
+        crate::log!("error: {e}");
         let mut s = self.state();
         s.error = Some(e);
         s.errors += 1;
@@ -409,7 +410,10 @@ impl Core {
 
     fn command(&mut self, hal: &mut dyn Hal, c: Cmd) {
         match c {
-            Cmd::Control(c) => self.apply(hal, c),
+            Cmd::Control(c) => {
+                crate::log!("asked: {c:?}");
+                self.apply(hal, c)
+            }
             Cmd::GpuPower(l) => {
                 self.set_gpu(hal, l);
                 self.slow_due = None;

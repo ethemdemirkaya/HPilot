@@ -498,3 +498,101 @@ impl Hal for Demo {
         1
     }
 }
+
+/// Passes everything through and writes each change and its result to the log.
+pub struct Logged<H>(pub H);
+
+fn note(what: String, r: Res) -> Res {
+    match &r {
+        Ok(()) => crate::log!("{what}: ok"),
+        Err(e) => crate::log!("{what}: FAILED {e}"),
+    }
+    r
+}
+
+impl<H: Hal> Hal for Logged<H> {
+    fn info(&mut self) -> Info {
+        let i = self.0.info();
+        crate::log!(
+            "{} board {} BIOS {} driver {:?} system {:?}",
+            i.model,
+            i.board,
+            i.bios_version,
+            i.driver,
+            i.system
+        );
+        i
+    }
+    fn temperature(&mut self, source: &str) -> Option<u8> {
+        self.0.temperature(source)
+    }
+    fn fans(&mut self) -> Fans {
+        self.0.fans()
+    }
+    fn set_levels(&mut self, v: [u8; 2], via_ec: bool) -> Res {
+        let r = self.0.set_levels(v, via_ec);
+        note(format!("levels {v:?} via_ec={via_ec}"), r)
+    }
+    fn set_manual(&mut self, on: bool) {
+        crate::log!("manual {on}");
+        self.0.set_manual(on)
+    }
+    fn set_countdown(&mut self, secs: u8) {
+        self.0.set_countdown(secs)
+    }
+    fn mode(&mut self) -> Option<u8> {
+        self.0.mode()
+    }
+    fn set_mode(&mut self, mode: u8) -> Res {
+        let r = self.0.set_mode(mode);
+        note(format!("mode {mode:#04x}"), r)
+    }
+    fn max(&mut self) -> bool {
+        self.0.max()
+    }
+    fn set_max(&mut self, on: bool) -> Res {
+        let r = self.0.set_max(on);
+        note(format!("max switch {on}"), r)
+    }
+    fn off(&mut self) -> bool {
+        self.0.off()
+    }
+    fn set_off(&mut self, on: bool) -> Res {
+        let r = self.0.set_off(on);
+        note(format!("fans off {on}"), r)
+    }
+    fn gpu_power(&mut self) -> Option<GpuPower> {
+        self.0.gpu_power()
+    }
+    fn set_gpu_power(&mut self, level: GpuLevel) -> Res {
+        let r = self.0.set_gpu_power(level);
+        note(format!("gpu power {level:?}"), r)
+    }
+    fn gpu_mode(&mut self) -> u8 {
+        self.0.gpu_mode()
+    }
+    fn set_gpu_mode(&mut self, discrete: bool) -> Res {
+        let r = self.0.set_gpu_mode(discrete);
+        note(format!("gpu mode discrete={discrete}"), r)
+    }
+    fn backlight(&mut self) -> Option<bool> {
+        self.0.backlight()
+    }
+    fn set_backlight(&mut self, on: bool) -> Res {
+        let r = self.0.set_backlight(on);
+        note(format!("backlight {on}"), r)
+    }
+    fn colors(&mut self) -> Option<Colors> {
+        self.0.colors()
+    }
+    fn set_colors(&mut self, c: &Colors) -> Res {
+        let r = self.0.set_colors(c);
+        note(format!("colors {c:?}"), r)
+    }
+    fn throttling(&mut self) -> bool {
+        self.0.throttling()
+    }
+    fn adapter(&mut self) -> u8 {
+        self.0.adapter()
+    }
+}
