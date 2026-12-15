@@ -785,7 +785,11 @@ fn fan_manual(ui: &mut Ui, b: Rect, s: &mut State, now: [u8; 2]) {
             Style::new(13.0, p.muted),
         );
         let v = s.manual[i];
-        let value = format!("{} rpm", rpm(v as u16 * 100));
+        let value = if v >= s.cfg.fan_max {
+            t("Tam hız", "Full").to_owned()
+        } else {
+            format!("{} rpm", rpm(v as u16 * 100))
+        };
         ui.c.text(
             rect(b.right() - 160.0, y, 160.0, 24.0),
             &value,
@@ -2248,7 +2252,11 @@ fn panel_sliders(ui: &mut Ui, s: &mut State, b: Rect) {
         let name = [t("İşlemci fanı", "CPU fan"), t("GPU fanı", "GPU fan")][i];
         let ink = if held { p.text } else { p.muted };
         ui.c.text(rect(r.x, r.y, 86.0, r.h), name, Style::new(12.5, ink));
-        let value = rpm(s.manual[i] as u16 * 100);
+        let value = if s.manual[i] >= hi {
+            t("Tam", "Full").to_owned()
+        } else {
+            rpm(s.manual[i] as u16 * 100)
+        };
         let st = Style::new(14.0, ink).figures().right();
         ui.c.text(rect(r.right() - 50.0, r.y, 50.0, r.h), &value, st);
         let color = if i == 0 { p.accent } else { p.cool };

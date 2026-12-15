@@ -700,7 +700,11 @@ impl Core {
                 self.fail("too hot for this fan speed, back to automatic".into());
                 return self.apply(hal, Control::Auto(MODE_DEFAULT));
             }
-            Control::Manual(l) => (l.map(|v| v.min(70)), None),
+            // The top of the slider means as fast as the fan can go.
+            Control::Manual(l) => {
+                let top = self.cfg.fan_max;
+                (l.map(|v| if v >= top { FULL } else { v }), None)
+            }
             Control::Max => {
                 self.check_full(hal);
                 // The firmware allows a few hundred rpm more in this mode.
