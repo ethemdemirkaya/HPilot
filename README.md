@@ -29,7 +29,7 @@ Features the BIOS of your model does not offer are hidden.
 
 ## Install
 
-Download `HPilot-x64.zip` from the releases, unpack it, right-click `install.ps1` and choose *Run with PowerShell*. HPilot needs administrator rights, because the HP BIOS interface does.
+Download `HPilot-x64.zip` from the releases, unpack it, right-click `install.ps1` and choose *Run with PowerShell*. It also installs the [PawnIO](https://pawnio.eu) sensor driver if it is missing. HPilot needs administrator rights, because the HP BIOS interface does.
 
 On first start HPilot changes nothing. To run a fan program at every start, turn on *Start with Windows* and *Run the fan program at startup* in the settings.
 
@@ -45,7 +45,7 @@ Do not run HPilot alongside OmenMon or OMEN Gaming Hub's fan control: they would
 | Measured fan speed | yes | estimated |
 | Stopping the fans | yes | no |
 
-HPilot ships no kernel driver. PawnIO is signed, and the module HPilot loads into it can reach the two Embedded Controller ports and nothing else. Install it from the settings or with `winget install namazso.PawnIO`. OmenMon and others use WinRing0, which has a known vulnerability (CVE-2020-14979); HPilot uses that driver only if another program has already loaded it.
+PawnIO is signed, and the module HPilot loads into it can reach the two Embedded Controller ports and nothing else. Install it from the settings or with `winget install namazso.PawnIO`. OmenMon and others use WinRing0, which has a known vulnerability (CVE-2020-14979); HPilot uses that driver only if another program has already loaded it.
 
 ## Build
 
@@ -57,7 +57,7 @@ cargo run --release -- --demo    # simulated laptop, no administrator rights
 ## How it stays small
 
 - All hardware access happens on one thread, so a slow BIOS call cannot freeze the interface.
-- Windows are created when opened and destroyed when closed. Drawing uses Direct2D's software rasteriser: no GPU driver in the process and no waking of the discrete GPU.
+- Windows are created when opened and destroyed when closed. Drawing goes into a plain bitmap in memory: no Direct3D, no GPU driver in the process and no waking of the discrete GPU.
 - Fan levels are written when they change and every 30 seconds, not on every tick. Fan speeds come from the Embedded Controller in well under a millisecond; the BIOS call for them took 340 ms on the machine it was measured on.
 
 ## Compatibility
@@ -80,4 +80,4 @@ HP OMEN ve Victus dizüstüler için fan, sıcaklık, GPU gücü ve klavye ış�
 
 HPilot ilk açılışta hiçbir ayarı değiştirmez. Fan programının her açılışta başlaması için Ayarlar'da *Windows ile başlat* ve *Açılışta fan programını başlat* seçeneklerini aç. OmenMon kullanıyorsan *Ayarlar → OmenMon* bölümünden ayarlarını aktarıp onu kapatabilirsin; ikisi aynı anda çalışmamalı.
 
-Tüm sensörler ve gerçek fan hızı için *Ayarlar → Sensör sürücüsü* bölümünden PawnIO'yu kur. Kurmazsan HPilot yalnızca BIOS üzerinden çalışır.
+Kurulum betiği, tüm sensörler ve gerçek fan hızı için PawnIO sürücüsünü de kurar. O olmadan HPilot yalnızca BIOS üzerinden çalışır.

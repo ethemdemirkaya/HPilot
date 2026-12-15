@@ -9,6 +9,7 @@ use std::time::{Duration, Instant};
 use windows::Win32::Foundation::*;
 use windows::Win32::Graphics::Dwm::*;
 use windows::Win32::Graphics::Gdi::*;
+use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx};
 use windows::Win32::System::LibraryLoader::*;
 use windows::Win32::System::Power::*;
 use windows::Win32::UI::Controls::*;
@@ -292,6 +293,7 @@ pub struct Options {
 
 pub fn run(o: Options) -> windows::core::Result<()> {
     unsafe {
+        let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
         let _ = SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
         let instance = GetModuleHandleW(None)?;
         let icon = LoadIconW(Some(instance.into()), PCWSTR(1 as *const u16)).unwrap_or_default();
@@ -420,6 +422,8 @@ pub fn run(o: Options) -> windows::core::Result<()> {
                 })
                 .ok();
         }
+        // Starting up takes far more memory than sitting there.
+        SetTimer(Some(host), TIMER_TRIM, 6000, None);
         if o.panel {
             toggle_panel();
         } else if !o.background {
@@ -520,7 +524,9 @@ impl App {
         }
         let mut ui = match win.ui.take() {
             Some(mut ui) => {
-                ui.c.resize(w, h, dpi);
+                if ui.c.resize(w, h, dpi).is_err() {
+                    return Vec::new();
+                }
                 ui
             }
             None => match Canvas::new(hwnd, w, h, dpi) {

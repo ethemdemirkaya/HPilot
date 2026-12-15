@@ -12,6 +12,13 @@ $source = @($PSScriptRoot, (Join-Path $PSScriptRoot '..\target\release')) |
     Where-Object { Test-Path (Join-Path $_ 'hpilot.exe') } | Select-Object -First 1
 if (-not $source) { throw 'hpilot.exe not found. Build it first: cargo build --release' }
 
+# The signed driver behind most sensors. HPilot also runs without it.
+if (-not (Test-Path (Join-Path $env:ProgramFiles 'PawnIO'))) {
+    Write-Host 'Installing the PawnIO sensor driver...'
+    winget install --id namazso.PawnIO -e --silent --source winget --accept-package-agreements --accept-source-agreements
+    if ($LASTEXITCODE) { Write-Warning 'PawnIO was not installed. You can add it later from the HPilot settings.' }
+}
+
 $target = Join-Path $env:ProgramFiles 'HPilot'
 $running = Get-Process hpilot -ErrorAction SilentlyContinue
 if ($running) {

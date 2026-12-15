@@ -9,7 +9,7 @@ use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
 use crate::bios::{Colors, ComGuard};
-use crate::config::{Config, GpuLevel, MODE_DEFAULT};
+use crate::config::{Config, GpuLevel, MODE_DEFAULT, MODE_PERFORMANCE};
 use crate::curve::{self, Lag};
 use crate::hal::{Demo, Hal, Info, Laptop, gpu_level};
 use crate::os::{self, Power};
@@ -491,8 +491,9 @@ impl Core {
             return self.fail(format!("no such fan program: {n}"));
         }
         let from = self.state().control.clone();
-        let was_program = matches!(from, Control::Program(_));
-        let to_program = matches!(target, Control::Program(_));
+        // Programs and full speed bring a fan mode of their own.
+        let moded = |c: &Control| matches!(c, Control::Program(_) | Control::Max);
+        let (was_moded, to_moded) = (moded(&from), moded(&target));
 
         // Leave the current state. Off and Max mask every other setting.
         if target != Control::Off && hal.off() {
@@ -503,11 +504,11 @@ impl Core {
             let r = hal.set_max(false);
             self.check(r);
         }
-        if was_program && !to_program {
+        if was_moded && !to_moded {
             self.end_program(hal);
             self.before = None;
         }
-        if to_program && self.before.is_none() {
+        if to_moded && self.before.is_none() {
             let mode = match from {
                 Control::Auto(m) => m,
                 _ => hal.mode().unwrap_or(MODE_DEFAULT),
@@ -580,12 +581,14 @@ impl Core {
     fn release(&mut self, hal: &mut dyn Hal) {
         let c = self.state().control.clone();
         match c {
-            Control::Program(_) => self.end_program(hal),
-            Control::Manual(_) | Control::Max => {
-                if c == Control::Max && hal.max() {
+            Control::Program(_) | Control::Max => {
+                if hal.max() {
                     let r = hal.set_max(false);
                     self.check(r);
                 }
+                self.end_program(hal);
+            }
+            Control::Manual(_) => {
                 let _ = hal.set_levels([0xFF; 2], false);
                 if self.cfg.level_needs_manual {
                     hal.set_manual(false);
@@ -700,7 +703,8 @@ impl Core {
             Control::Manual(l) => (l.map(|v| v.min(70)), None),
             Control::Max => {
                 self.check_full(hal);
-                ([FULL; 2], None)
+                // The firmware allows a few hundred rpm more in this mode.
+                ([FULL; 2], Some(MODE_PERFORMANCE))
             }
             Control::Off if hottest.is_none_or(|t| t >= 75) => {
                 self.fail("too hot for stopped fans, back to automatic".into());
@@ -715,6 +719,15 @@ impl Core {
         if stale && self.cfg.level_needs_manual {
             hal.set_manual(true);
         }
+        if stale {
+            // The mode goes first: setting it makes the firmware forget the
+            // levels. For the same reason it is left alone once it is right.
+            let want = mode.or_else(|| hal.mode()).unwrap_or(MODE_DEFAULT);
+            if self.refreshed.is_none() || hal.mode() != Some(want) {
+                let r = hal.set_mode(want);
+                self.check(r);
+            }
+        }
         // Some models report an error although the level is applied, so this
         // is only worth a message the first time.
         let r = hal.set_levels(levels, self.cfg.level_via_ec);
@@ -724,10 +737,6 @@ impl Core {
         self.written = Some(levels);
         self.state().target = Some(levels);
         if stale {
-            // Setting the mode restarts the firmware's countdown.
-            let mode = mode.or_else(|| hal.mode()).unwrap_or(MODE_DEFAULT);
-            let r = hal.set_mode(mode);
-            self.check(r);
             hal.set_countdown(120);
             if control == Control::Max && self.full_by_switch {
                 let r = hal.set_max(true);
@@ -928,7 +937,7 @@ mod tests {
         c.start(&mut h);
         c.apply(&mut h, Control::Program("Silent".into()));
         c.tick(&mut h, false);
-        assert_eq!(h.take(), ["gpu Minimum", "levels 50 50", "mode 0x30"]);
+        assert_eq!(h.take(), ["gpu Minimum", "mode 0x30", "levels 50 50"]);
         c.tick(&mut h, false);
         assert!(h.take().is_empty()); // same level, recently refreshed
         h.temp = Some(70);
@@ -995,7 +1004,7 @@ mod tests {
         h.max = true;
         c.apply(&mut h, Control::Manual([30, 30]));
         c.tick(&mut h, false);
-        assert_eq!(h.take(), ["max false", "levels 30 30", "mode 0x30"]);
+        assert_eq!(h.take(), ["max false", "mode 0x30", "levels 30 30"]);
     }
     #[test]
     fn full_speed_with_fallback() {
@@ -1003,11 +1012,11 @@ mod tests {
         c.start(&mut h);
         c.apply(&mut h, Control::Max);
         c.tick(&mut h, false);
-        assert_eq!(h.take(), ["levels 80 80", "mode 0x30"]);
+        assert_eq!(h.take(), ["mode 0x31", "levels 80 80"]);
         // The fake's fans never move, so the switch has to help.
         c.full_since = Instant::now().checked_sub(SPIN_UP * 2);
         c.tick(&mut h, false);
-        assert_eq!(h.take(), ["levels 80 80", "mode 0x30", "max true"]);
+        assert_eq!(h.take(), ["mode 0x31", "levels 80 80", "max true"]);
         c.release(&mut h);
         assert_eq!(h.take(), ["max false", "levels 255 255", "mode 0x30"]);
     }
@@ -1024,7 +1033,7 @@ mod tests {
         assert!(h.take().is_empty());
         c.command(&mut h, Cmd::Resume);
         c.tick(&mut h, false);
-        assert_eq!(h.take(), ["gpu Minimum", "levels 50 50", "mode 0x30"]);
+        assert_eq!(h.take(), ["gpu Minimum", "mode 0x30", "levels 50 50"]);
         c.release(&mut h);
         assert_eq!(h.take().last().unwrap(), "gpu Medium");
     }

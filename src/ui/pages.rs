@@ -275,11 +275,18 @@ fn label(ui: &mut Ui, x: f32, y: f32, w: f32, text: &str) {
 fn overview(ui: &mut Ui, b: Rect, s: &mut State) {
     let p = ui.p;
     let snap = s.snap.clone();
+    let mut b = b;
+    let no_driver = snap.info.as_ref().is_some_and(|i| i.driver == Driver::None);
+    if no_driver {
+        driver_offer(ui, s, rect(b.x, b.y, b.w, 52.0));
+        b.y += 64.0;
+        b.h -= 64.0;
+    }
     let y = heading(ui, b, t("Genel bakış", "Overview"), &power_text(&snap));
 
     // Temperatures with their recent history.
     let foot = 250.0;
-    let r = rect(b.x, y, b.w, (b.bottom() - y - foot).max(190.0));
+    let r = rect(b.x, y, b.w, (b.bottom() - y - foot).max(150.0));
     ui.c.fill(r, 10.0, p.surface);
     let side = 170.0;
     let half = (r.h - 24.0) / 2.0;
@@ -368,6 +375,31 @@ fn overview(ui: &mut Ui, b: Rect, s: &mut State) {
             &degrees(Some(*v)),
             Style::new(16.0, p.heat(*v)).figures(),
         );
+    }
+}
+
+/// Without the driver most sensors are missing, so say so up front.
+fn driver_offer(ui: &mut Ui, s: &mut State, r: Rect) {
+    let p = ui.p;
+    ui.c.fill(r, 8.0, p.surface);
+    ui.c.border(r, 8.0, 1.5, p.accent);
+    let m = t(
+        "Sensör sürücüsü yok. Tüm sıcaklıklar ve gerçek fan hızı için ücretsiz PawnIO'yu kur.",
+        "No sensor driver. Install PawnIO (free) for every temperature and real fan speeds.",
+    );
+    ui.c.text(
+        rect(r.x + 16.0, r.y, r.w - 180.0, r.h),
+        m,
+        Style::new(13.5, p.text),
+    );
+    let text = if s.busy {
+        t("Kuruluyor…", "Installing…")
+    } else {
+        t("Kur", "Install")
+    };
+    let bt = rect(r.right() - 140.0, r.y + 9.0, 128.0, 34.0);
+    if ui.button(id("offer-pawnio", 0), bt, text, !s.busy) && !s.busy {
+        s.acts.push(Act::InstallPawnIo);
     }
 }
 

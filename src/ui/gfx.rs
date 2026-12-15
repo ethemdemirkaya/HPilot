@@ -1,6 +1,6 @@
 //! Thin drawing layer over Direct2D and DirectWrite.
 //!
-//! The software rasteriser is deliberate: a hardware target would load the GPU
+//! Drawing in software is deliberate: a hardware target would load the GPU
 //! driver into the process (tens of megabytes) and may wake the discrete GPU.
 
 use std::collections::HashMap;
@@ -10,6 +10,11 @@ use windows::Win32::Graphics::Direct2D::Common::*;
 use windows::Win32::Graphics::Direct2D::*;
 use windows::Win32::Graphics::DirectWrite::*;
 use windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT_B8G8R8A8_UNORM;
+use windows::Win32::Graphics::Gdi::{
+    BITMAPINFO, BITMAPINFOHEADER, DIB_RGB_COLORS, GetDC, ReleaseDC, SetDIBitsToDevice,
+};
+use windows::Win32::Graphics::Imaging::*;
+use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance};
 use windows::core::{BOOL, HSTRING, Interface, PCWSTR, Result, w};
 use windows_numerics::{Matrix3x2, Vector2};
 
@@ -181,8 +186,11 @@ impl Style {
 type FormatKey = (Face, u32, u16, Align, bool);
 
 pub struct Canvas {
+    hwnd: HWND,
     factory: ID2D1Factory,
-    rt: ID2D1HwndRenderTarget,
+    imaging: IWICImagingFactory,
+    bitmap: IWICBitmap,
+    rt: ID2D1RenderTarget,
     brush: ID2D1SolidColorBrush,
     dwrite: IDWriteFactory,
     formats: HashMap<FormatKey, IDWriteTextFormat>,
@@ -196,28 +204,9 @@ impl Canvas {
     pub fn new(hwnd: HWND, width: u32, height: u32, dpi: f32) -> Result<Self> {
         unsafe {
             let factory: ID2D1Factory = D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, None)?;
-            let rt = factory.CreateHwndRenderTarget(
-                &D2D1_RENDER_TARGET_PROPERTIES {
-                    r#type: D2D1_RENDER_TARGET_TYPE_SOFTWARE,
-                    pixelFormat: D2D1_PIXEL_FORMAT {
-                        format: DXGI_FORMAT_B8G8R8A8_UNORM,
-                        alphaMode: D2D1_ALPHA_MODE_IGNORE,
-                    },
-                    dpiX: dpi,
-                    dpiY: dpi,
-                    ..Default::default()
-                },
-                &D2D1_HWND_RENDER_TARGET_PROPERTIES {
-                    hwnd,
-                    pixelSize: D2D_SIZE_U {
-                        width: width.max(1),
-                        height: height.max(1),
-                    },
-                    presentOptions: D2D1_PRESENT_OPTIONS_IMMEDIATELY,
-                },
-            )?;
-            rt.SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
-            let brush = rt.CreateSolidColorBrush(&rgb(0).d2d(), None)?;
+            let imaging: IWICImagingFactory =
+                CoCreateInstance(&CLSID_WICImagingFactory, None, CLSCTX_INPROC_SERVER)?;
+            let (bitmap, rt, brush) = target(&factory, &imaging, width, height, dpi)?;
             let dwrite: IDWriteFactory = DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED)?;
 
             let mut fonts = None;
@@ -234,36 +223,32 @@ impl Canvas {
                 pick(w!("Bahnschrift"), w!("Segoe UI")),
                 pick(w!("Segoe Fluent Icons"), w!("Segoe MDL2 Assets")),
             ];
-            let mut c = Self {
+            Ok(Self {
+                hwnd,
                 factory,
+                imaging,
+                bitmap,
                 rt,
                 brush,
                 dwrite,
                 formats: HashMap::new(),
                 faces,
-                size: (0.0, 0.0),
-                pixels: (0, 0),
+                size: (width as f32 * 96.0 / dpi, height as f32 * 96.0 / dpi),
+                pixels: (width, height),
                 dpi,
-            };
-            c.resize(width, height, dpi);
-            Ok(c)
+            })
         }
     }
 
-    pub fn resize(&mut self, width: u32, height: u32, dpi: f32) {
-        if self.pixels == (width, height) && self.dpi == dpi {
-            return;
+    pub fn resize(&mut self, width: u32, height: u32, dpi: f32) -> Result<()> {
+        if self.pixels != (width, height) || self.dpi != dpi {
+            (self.bitmap, self.rt, self.brush) =
+                target(&self.factory, &self.imaging, width, height, dpi)?;
+            self.pixels = (width, height);
+            self.dpi = dpi;
+            self.size = (width as f32 * 96.0 / dpi, height as f32 * 96.0 / dpi);
         }
-        self.pixels = (width, height);
-        self.dpi = dpi;
-        self.size = (width as f32 * 96.0 / dpi, height as f32 * 96.0 / dpi);
-        unsafe {
-            self.rt.SetDpi(dpi, dpi);
-            let _ = self.rt.Resize(&D2D_SIZE_U {
-                width: width.max(1),
-                height: height.max(1),
-            });
-        }
+        Ok(())
     }
 
     pub fn begin(&self, background: Color) {
@@ -273,9 +258,46 @@ impl Canvas {
             self.rt.Clear(Some(&background.d2d()));
         }
     }
-    /// Fails when the target was lost and the canvas has to be recreated.
+    /// Finishes the frame and copies it to the window.
     pub fn end(&self) -> Result<()> {
-        unsafe { self.rt.EndDraw(None, None) }
+        unsafe {
+            self.rt.EndDraw(None, None)?;
+            let (w, h) = (self.pixels.0 as i32, self.pixels.1 as i32);
+            let lock = self
+                .bitmap
+                .Lock(std::ptr::null(), WICBitmapLockRead.0 as u32)?;
+            let (mut size, mut data) = (0, std::ptr::null_mut());
+            lock.GetDataPointer(&mut size, &mut data)?;
+            let info = BITMAPINFO {
+                bmiHeader: BITMAPINFOHEADER {
+                    biSize: size_of::<BITMAPINFOHEADER>() as u32,
+                    biWidth: w,
+                    biHeight: -h,
+                    biPlanes: 1,
+                    biBitCount: 32,
+                    ..Default::default()
+                },
+                ..Default::default()
+            };
+            let dc = GetDC(Some(self.hwnd));
+            let bits = data.cast_const().cast();
+            SetDIBitsToDevice(
+                dc,
+                0,
+                0,
+                w as u32,
+                h as u32,
+                0,
+                0,
+                0,
+                h as u32,
+                bits,
+                &info,
+                DIB_RGB_COLORS,
+            );
+            ReleaseDC(Some(self.hwnd), dc);
+        }
+        Ok(())
     }
 
     fn paint(&self, c: Color) -> &ID2D1SolidColorBrush {
@@ -521,6 +543,43 @@ impl Canvas {
             let p = BLADE.map(|(a, b)| (x + r * (a * c - b * s), y + r * (a * s + b * c)));
             self.polygon(&p, if i == 1 { lit } else { blade });
         }
+    }
+}
+
+/// A bitmap in system memory and everything to draw into it.
+///
+/// Direct2D rasterises into WIC bitmaps by itself. A window target would bring
+/// in Direct3D and its WARP device, even when asked for software rendering.
+fn target(
+    factory: &ID2D1Factory,
+    imaging: &IWICImagingFactory,
+    width: u32,
+    height: u32,
+    dpi: f32,
+) -> Result<(IWICBitmap, ID2D1RenderTarget, ID2D1SolidColorBrush)> {
+    unsafe {
+        let bitmap = imaging.CreateBitmap(
+            width.max(1),
+            height.max(1),
+            &GUID_WICPixelFormat32bppBGR,
+            WICBitmapCacheOnLoad,
+        )?;
+        let rt = factory.CreateWicBitmapRenderTarget(
+            &bitmap,
+            &D2D1_RENDER_TARGET_PROPERTIES {
+                r#type: D2D1_RENDER_TARGET_TYPE_SOFTWARE,
+                pixelFormat: D2D1_PIXEL_FORMAT {
+                    format: DXGI_FORMAT_B8G8R8A8_UNORM,
+                    alphaMode: D2D1_ALPHA_MODE_IGNORE,
+                },
+                dpiX: dpi,
+                dpiY: dpi,
+                ..Default::default()
+            },
+        )?;
+        rt.SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
+        let brush = rt.CreateSolidColorBrush(&rgb(0).d2d(), None)?;
+        Ok((bitmap, rt, brush))
     }
 }
 
