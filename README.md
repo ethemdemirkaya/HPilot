@@ -1,83 +1,173 @@
-<img src="assets/icon.png" width="72" alt="">
+<p align="center">
+  <img src="assets/brand/banner.png" alt="HPilot: fan and thermal control for HP gaming laptops" width="100%">
+</p>
 
-# HPilot
+<p align="center">
+  <a href="https://github.com/ethemdemirkaya/HPilot/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ethemdemirkaya/HPilot?style=flat-square&color=FF8A3D&label=release"></a>
+  <a href="https://github.com/ethemdemirkaya/HPilot/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/ethemdemirkaya/HPilot/total?style=flat-square&color=62B9DA"></a>
+  <a href="https://github.com/ethemdemirkaya/HPilot/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/ethemdemirkaya/HPilot/build.yml?branch=main&style=flat-square"></a>
+  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-1C1F24?style=flat-square">
+  <img alt="Written in Rust" src="https://img.shields.io/badge/Rust-native-1C1F24?style=flat-square&logo=rust">
+  <a href="LICENSE.md"><img alt="GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-1C1F24?style=flat-square"></a>
+</p>
 
-Fan, temperature, GPU power and keyboard lighting control for HP OMEN and Victus laptops. A small native Windows program written in Rust; no OMEN Gaming Hub required.
+<p align="center">
+  <b>Fans, temperatures, GPU power and keyboard lighting for HP OMEN and Victus laptops.</b><br>
+  One small native program instead of OMEN Gaming Hub. Uses about 2 MB of memory in the background.
+</p>
 
-[Türkçe](#türkçe)
+<p align="center">
+  <a href="https://github.com/ethemdemirkaya/HPilot/releases/latest"><b>Download</b></a> ·
+  <a href="#features">Features</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#command-line">Command line</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="#türkçe">Türkçe</a>
+</p>
 
-![Overview](docs/overview.png)
+<p align="center">
+  <img src="docs/overview.png" alt="HPilot overview" width="880">
+</p>
 
-## What it does
+## Why HPilot
 
-- **Fan programs** with a curve editor: drag points, see the live temperature on the chart, set the fan mode and GPU power per program. Switches programs on battery by itself.
-- **Automatic, constant, full speed or off**, with safeguards: if the sensors stop answering or the laptop gets too hot, control goes back to the firmware.
-- **Taskbar readout** next to the clock, a tray icon that shows the temperature, and a quick panel one click away, with sliders for a constant speed. The readout looks for free space, also on taskbars customised with Windhawk.
-- **Quick switching**: scroll over the taskbar readout to change the cooling mode, middle-click for full speed, or use Win+F9 (next mode), Win+F8 (full speed) and Win+F10 (quick panel).
-- **GPU power** (base, raised, Dynamic Boost), hybrid/discrete graphics mode, display refresh rate.
-- **Keyboard** backlight and four-zone colours with presets.
-- **OMEN key**: open HPilot, cycle fan programs or run any command.
-- **hpilotctl**, a command-line tool for everything above plus CPU power limits, XMP and raw EC access.
-- Imports fan programs, colours and preferences from **OmenMon**.
-- English and Turkish, dark and light.
+Measured on a Victus 15-fa1xxx (board 8BC8), same machine, same minute:
 
-Features the BIOS of your model does not offer are hidden.
+| | HPilot | OmenMon 0.61 |
+|---|---|---|
+| Memory in the background (private bytes) | **≈ 2–4 MB** | 35 MB |
+| Memory with the window open | ≈ 13 MB | — |
+| Highest fan speed reached | **5 827 / 5 600 rpm** | 5 417 / 5 220 rpm |
+| Fans stop after clicking *Off* (time until the fans read 0 rpm) | 0.2 s | — |
+| Runtime needed | none | .NET Framework |
+| Kernel driver it installs itself | none | WinRing0 (CVE-2020-14979) |
+
+HPilot reaches a higher fan speed than the BIOS's own *maximum* switch by asking for full speed in Performance mode directly. On boards known to lock up at full duty, it stays below that point.
+
+## Features
+
+**Cooling**
+- Fan programs with a drag-and-drop curve editor. The live temperature is drawn on the chart; double-click adds a point, right-click removes one.
+- Automatic (firmware) modes, constant speed, **MAX** and **Off**, switched instantly.
+- Safeguards: if the sensors stop answering, a constant speed is not enough at 97 °C, or stopped fans meet 75 °C, control goes back to the firmware. Fans are always handed back on exit and before sleep.
+- Separate program on battery; picked up again after sleep.
+
+**Always at hand**
+- **Taskbar readout** next to the clock with CPU/GPU temperature and fan speeds. It finds free space by itself, also on taskbars customised with Windhawk, and hides in full-screen games.
+- **Quick panel** from the tray: cooling mode, constant-speed sliders, GPU power, refresh rate, keyboard light.
+- **Scroll** over the taskbar readout to change the cooling mode, **middle-click** for MAX.
+- **Win+F9** next mode, **Win+F8** MAX, **Win+F10** quick panel. Keys 1–5 in the panel.
+- The OMEN key opens the panel, the window, cycles modes or runs any command.
+
+**Hardware**
+- GPU power: base TGP, raised TGP, raised TGP with Dynamic Boost.
+- Hybrid or discrete-only graphics, display refresh rate, display off.
+- Four-zone keyboard colours with presets and a colour picker; backlight on/off.
+- Nine temperature sensors, real fan tachometers, BIOS and board information.
+
+**Everything else**
+- Imports fan programs, colours and preferences from OmenMon.
+- English and Turkish, dark and light, follows the Windows setting.
+- Features the BIOS of your model does not have are hidden rather than greyed out.
+- Every hardware change is written to `%APPDATA%\HPilot\hpilot.log` for troubleshooting.
 
 | Fans | Keyboard | Quick panel |
 |---|---|---|
-| ![Fans](docs/fans.png) | ![Keyboard](docs/keyboard.png) | ![Panel](docs/panel.png) |
+| ![Fans](docs/fans.png) | ![Keyboard](docs/keyboard.png) | ![Quick panel](docs/panel.png) |
 
 ## Install
 
-Download `HPilot-x64.zip` from the releases, unpack it, right-click `install.ps1` and choose *Run with PowerShell*. It also installs the [PawnIO](https://pawnio.eu) sensor driver if it is missing. HPilot needs administrator rights, because the HP BIOS interface does.
+Download from the [latest release](https://github.com/ethemdemirkaya/HPilot/releases/latest):
 
-On first start HPilot changes nothing. To run a fan program at every start, turn on *Start with Windows* and *Run the fan program at startup* in the settings.
+- **`HPilot-…-setup.exe`**: installs to Program Files, optionally starts with Windows, and offers the signed [PawnIO](https://pawnio.eu) sensor driver.
+- **`HPilot-…-portable-x64.zip`**: unpack anywhere and run `hpilot.exe`. Settings stay in `config.toml` next to it.
 
-Do not run HPilot alongside OmenMon or OMEN Gaming Hub's fan control: they would overrule each other. *Settings → OmenMon* imports its settings and closes it.
+HPilot asks for administrator rights because the HP BIOS interface requires them. Started with Windows, it runs through a scheduled task and does not show a UAC prompt.
 
-### Sensor driver
+On its first start HPilot changes nothing: it reads what the laptop is doing and waits for you. Do not run it alongside OmenMon or OMEN Gaming Hub's fan control; they would overrule each other. *Settings → OmenMon* imports OmenMon's settings and switches it off.
 
-| | With [PawnIO](https://pawnio.eu) | BIOS only |
+### The sensor driver
+
+| | With PawnIO | BIOS only |
 |---|---|---|
-| Fan programs, GPU power, lighting | yes | yes |
-| CPU and GPU temperature | yes | yes (ACPI and NVML) |
-| Chipset, memory, storage sensors | yes | no |
-| Measured fan speed | yes | estimated |
-| Stopping the fans | yes | no |
+| Fan programs, MAX, GPU power, lighting | ✓ | ✓ |
+| CPU and GPU temperature | ✓ | ✓ (ACPI and NVML) |
+| Chipset, memory and storage sensors | ✓ | — |
+| Measured fan speed | ✓ | estimated |
+| Stopping the fans | ✓ | — |
 
-PawnIO is signed, and the module HPilot loads into it can reach the two Embedded Controller ports and nothing else. Install it from the settings or with `winget install namazso.PawnIO`. OmenMon and others use WinRing0, which has a known vulnerability (CVE-2020-14979); HPilot uses that driver only if another program has already loaded it.
+PawnIO is signed, and the module HPilot loads into it can reach the two Embedded Controller ports and nothing else. HPilot never installs WinRing0; it uses it only if another program has already loaded it.
 
-## Build
+## Command line
 
+`hpilotctl` comes with HPilot and needs an elevated terminal.
+
+```text
+hpilotctl info                     everything the BIOS and EC report
+hpilotctl watch                    live temperatures and fan speeds
+hpilotctl fan auto [MODE]          firmware control: Default, Performance, Cool, ...
+hpilotctl fan max on|off           the BIOS maximum-speed switch
+hpilotctl fan off on|off           stop the fans (needs PawnIO)
+hpilotctl fan set CPU GPU          levels ×100 rpm; reverts after 120 s
+hpilotctl program NAME             run a fan program until Ctrl+C
+hpilotctl gpu power min|med|max    GPU power
+hpilotctl gpu mode hybrid|discrete graphics mode, after a reboot
+hpilotctl cpu pl1|pl4|gpu WATTS    CPU power limits
+hpilotctl color PRESET|RGB:RGB:... keyboard zones
+hpilotctl ec [REG[=VALUE] ...]     read or write Embedded Controller registers
 ```
-cargo build --release
-cargo run --release -- --demo    # simulated laptop, no administrator rights
-```
 
-## How it stays small
-
-- All hardware access happens on one thread, so a slow BIOS call cannot freeze the interface.
-- Windows are created when opened and destroyed when closed. Drawing goes into a plain bitmap in memory: no Direct3D, no GPU driver in the process and no waking of the discrete GPU.
-- Fan levels are written when they change and every 30 seconds, not on every tick. Fan speeds come from the Embedded Controller in well under a millisecond; the BIOS call for them took 340 ms on the machine it was measured on.
+`hpilotctl help` lists everything.
 
 ## Compatibility
 
-Developed on a Victus 15-fa1xxx (board 8BC8). Other boards follow the mode tables of the Linux `hp-wmi` driver and the BIOS's own capability flags, but have not been tested. Please open an issue with the output of `hpilotctl info`. Keyboards with per-key RGB are not supported. Some BIOSes, the 8BC8 among them, accept the backlight command without acting on it; HPilot notices and says so.
+Developed and measured on a Victus 15-fa1xxx (board 8BC8). Other OMEN and Victus boards follow the mode tables of the Linux kernel's `hp-wmi` driver, the lock-up list of OmenMon-Reborn and the BIOS's own capability flags, but have not been tested by the author. If you have one, please [open an issue](https://github.com/ethemdemirkaya/HPilot/issues/new) with the output of `hpilotctl info`; a line in the compatibility list helps the next person.
 
-Controlling fans by hand can overheat a laptop. Use at your own risk.
+Known limits: per-key RGB keyboards are not supported. Some BIOSes, the 8BC8 among them, accept the backlight command without acting on it; HPilot notices and tells you to use the backlight key.
+
+Controlling fans by hand can overheat a laptop. HPilot has safeguards, but use it at your own risk.
+
+## FAQ
+
+**Is it safe?** HPilot uses the same BIOS calls as HP's own software. It never leaves the fans in manual control: on exit, sleep, a crash of its control loop or missing sensors, the firmware takes over again.
+
+**Does it replace OMEN Gaming Hub?** For fans, temperatures, GPU power, graphics mode and four-zone lighting, yes. It does not do overclocking, network boosting or game libraries.
+
+**Why does MAX take ten seconds?** That is how long the fans need to spin up. The command itself is applied immediately.
+
+**Where are the settings?** `%APPDATA%\HPilot\config.toml`, or next to `hpilot.exe` in the portable version. *Settings → Open settings file* opens it.
+
+**How do I try it without an HP laptop?** `hpilot --demo` runs against a simulated laptop.
+
+## Build
+
+```text
+cargo build --release
+cargo run --release -- --demo          # simulated laptop, no administrator rights
+powershell -File scripts\package.ps1   # portable zip and installer in dist\ (needs Inno Setup)
+```
+
+How it stays small: all hardware access runs on one thread, so a slow BIOS call never freezes the window. Windows exist only while open. Drawing goes into a plain bitmap in memory, so neither Direct3D nor the GPU driver is loaded and the discrete GPU is never woken. Fan levels are written when they change and every 30 seconds, not on every tick.
 
 ## Credits
 
-The BIOS and EC interface was documented by Piotr Szczepański's [OmenMon](https://github.com/OmenMon/OmenMon), which HPilot is a successor to in spirit and whose work it derives from; hence the same licence, [GPL-3.0](LICENSE.md). Board quirks come from the Linux kernel. `assets/pawnio` contains a [PawnIO module](https://github.com/namazso/PawnIO.Modules) by namazso, LGPL-2.1.
+The BIOS and EC interface was mapped by Piotr Szczepański's [OmenMon](https://github.com/OmenMon/OmenMon), which HPilot builds on, hence the same licence: [GPL-3.0](LICENSE.md). Board quirks come from the Linux kernel's `hp-wmi` driver and [OmenMon-Reborn](https://github.com/seakyy/OmenMon-Reborn). `assets/pawnio` contains a [PawnIO module](https://github.com/namazso/PawnIO.Modules) by namazso (LGPL-2.1).
 
-HPilot is not affiliated with HP. OMEN and Victus are trademarks of HP.
+HPilot is not affiliated with or endorsed by HP Inc. OMEN and Victus are trademarks of HP Inc.
+
+---
 
 ## Türkçe
 
-HP OMEN ve Victus dizüstüler için fan, sıcaklık, GPU gücü ve klavye ışığı denetimi. Rust ile yazılmış küçük bir Windows uygulaması; OMEN Gaming Hub gerekmez.
+HP OMEN ve Victus dizüstüler için fan, sıcaklık, GPU gücü ve klavye ışığı denetimi. OMEN Gaming Hub'ın yerine tek, küçük ve yerel bir program; arka planda yaklaşık 2 MB bellek kullanır.
 
-**Kurulum:** Sürümler sayfasından `HPilot-x64.zip` dosyasını indirip aç, `install.ps1` dosyasına sağ tıklayıp *PowerShell ile çalıştır* de. HP BIOS arayüzü yönetici yetkisi ister.
+**Kurulum:** [Son sürümden](https://github.com/ethemdemirkaya/HPilot/releases/latest) `HPilot-…-setup.exe` dosyasını indirip çalıştır. Kurulumda "Windows ile başlat" ve PawnIO sensör sürücüsü seçenekleri var. Kurmadan kullanmak için `portable` zip dosyasını açıp `hpilot.exe`'yi çalıştırman yeterli.
 
-HPilot ilk açılışta hiçbir ayarı değiştirmez. Fan programının her açılışta başlaması için Ayarlar'da *Windows ile başlat* ve *Açılışta fan programını başlat* seçeneklerini aç. OmenMon kullanıyorsan *Ayarlar → OmenMon* bölümünden ayarlarını aktarıp onu kapatabilirsin; ikisi aynı anda çalışmamalı.
+**Öne çıkanlar:**
+- Sürükle-bırak fan eğrisi, Otomatik / Sabit / **MAX** / **Kapalı** modları, anında geçiş.
+- Saatin yanında sıcaklık ve fan hızı göstergesi; Windhawk ile özelleştirilmiş görev çubuğunda da boş yeri kendi bulur.
+- Göstergenin üstünde fare tekeriyle mod değiştirme, orta tıkla MAX. **Win+F9** sonraki mod, **Win+F8** MAX, **Win+F10** hızlı panel.
+- GPU gücü, grafik modu, yenileme hızı, dört bölgeli klavye renkleri.
+- OmenMon ayarlarını tek tıkla içe aktarma.
 
-Kurulum betiği, tüm sensörler ve gerçek fan hızı için PawnIO sürücüsünü de kurar. O olmadan HPilot yalnızca BIOS üzerinden çalışır.
+HPilot ilk açılışta hiçbir şeyi değiştirmez. OmenMon veya OMEN Gaming Hub'ın fan denetimiyle aynı anda çalıştırma; *Ayarlar → OmenMon* ayarlarını alır ve onu kapatır.
