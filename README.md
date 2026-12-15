@@ -22,7 +22,8 @@
   <a href="#install">Install</a> ·
   <a href="#command-line">Command line</a> ·
   <a href="#faq">FAQ</a> ·
-  <a href="#türkçe">Türkçe</a>
+  <a href="#türkçe">Türkçe</a> ·
+  <a href="#translations">Translations</a>
 </p>
 
 <p align="center">
@@ -67,7 +68,7 @@ HPilot reaches a higher fan speed than the BIOS's own *maximum* switch by asking
 
 **Everything else**
 - Imports fan programs, colours and preferences from OmenMon.
-- English and Turkish, dark and light, follows the Windows setting.
+- 12 languages: English, Türkçe, Deutsch, Français, Español, Italiano, Português, Polski, Русский, Українська, 中文, 日本語. Follows Windows; dark and light themes.
 - Features the BIOS of your model does not have are hidden rather than greyed out.
 - Every hardware change is written to `%APPDATA%\HPilot\hpilot.log` for troubleshooting.
 
@@ -148,6 +149,10 @@ powershell -File scripts\package.ps1   # portable zip and installer in dist\ (ne
 ```
 
 How it stays small: all hardware access runs on one thread, so a slow BIOS call never freezes the window. Windows exist only while open. Drawing goes into a plain bitmap in memory, so neither Direct3D nor the GPU driver is loaded and the discrete GPU is never woken. Fan levels are written when they change and every 30 seconds, not on every tick.
+
+## Translations
+
+Translations live in [`lang/`](lang): one tab-separated file per language, English text on the left and the translation on the right. To add a language or fix a wording, edit or copy a file and open a pull request; a test checks that every string is present.
 
 ## Credits
 
