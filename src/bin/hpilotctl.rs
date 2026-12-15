@@ -143,7 +143,7 @@ fn run(args: &[&str]) -> Res {
         ["fan", "table"] => {
             let d = hw.bios().fan_table().map_err(|e| e.to_string())?;
             println!("{} fans, {} levels", d[0], d[1]);
-            for l in d[2..].chunks_exact(3).take(d[1] as usize) {
+            for l in d[2..].as_chunks::<3>().0.iter().take(d[1] as usize) {
                 println!("  {:>3} C  {:>2} {:>2}", l[2], l[0], l[1]);
             }
             Ok(())
