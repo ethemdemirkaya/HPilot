@@ -1,0 +1,174 @@
+ · Throttling	 · 降频
+A fan program sets its own GPU power when it starts.	风扇方案启动时会应用自身的 GPU 功耗设置。
+About	关于
+Adapter fault	电源适配器故障
+Adapter underpowered	电源适配器功率不足
+Advanced Optimus brightness fix	Advanced Optimus 亮度修复
+All	全部
+All sensors are available	所有传感器均可用
+Appearance and taskbar	外观和任务栏
+Arguments	参数
+Automatic	自动
+Backlight	背光
+Balanced	平衡
+Base	基础
+Base TGP: coolest and quietest	基础 TGP：最凉爽、最安静
+Board	主板
+Both try to control the fans; only one should run	两者都会控制风扇；请只运行其中一个
+Built on OmenMon's research. Not affiliated with HP.	基于 OmenMon 的研究成果开发。与 HP 无关联。
+CPU	CPU
+CPU fan	CPU 风扇
+CPU load	CPU 负载
+Change the graphics mode and restart the computer? Save your work first.	更改显卡模式并重启电脑？请先保存工作。
+Chassis (IR)	机身 (IR)
+Chipset	芯片组
+Choose…	选择…
+Close OmenMon	关闭 OmenMon
+Colour profile reloaded	已重新加载颜色配置文件
+Command	命令
+Connecting to the hardware…	正在连接硬件…
+Constant	恒定
+Continues after waking up	唤醒后继续
+Continuous speed between curve points	曲线点之间的转速连续变化
+Cool	凉爽
+Cooling	散热
+Cooling margin	降温幅度
+Could not change the refresh rate	无法更改刷新率
+Could not read OmenMon.xml	无法读取 OmenMon.xml
+Could not save the settings	无法保存设置
+Dark	深色
+Delete	删除
+Discrete GPU only	仅独立 GPU
+Display off	关闭屏幕
+Do nothing	不执行任何操作
+Double-click: add point · Right-click: remove	双击：添加点 · 右键单击：移除
+Enter manual mode first	请先切换到手动模式
+Even power and noise for everyday use	平衡功耗与噪声，适合日常使用
+Fan behaviour	风扇行为
+Fan mode	风扇模式
+Fan program	风扇方案
+Fan programs, colours and preferences	风扇方案、颜色和偏好设置
+Fans	风扇
+GPU fan	GPU 风扇
+GPU power	GPU 功耗
+GPU power limit	GPU 功耗上限
+Graphics and display	显卡和显示
+Graphics mode	显卡模式
+Graphics, display	显卡、显示
+HPilot needs the BIOS interface of OMEN and Victus laptops.	HPilot 需要 OMEN 和 Victus 笔记本的 BIOS 接口。
+High	高
+Higher power limits, faster fans	更高功耗上限，更快风扇转速
+Highest speed	最高转速
+Hottest	最高温度
+How far it must cool before the fans slow down	温度需下降多少后风扇才会减速
+Hybrid	混合
+Icon background	图标背景
+Idle	空闲
+Import	导入
+Import settings	导入设置
+Install	安装
+Install PawnIO	安装 PawnIO
+Installing…	正在安装…
+Keep the window on top	窗口置顶
+Key light	按键灯
+Keyboard	键盘
+Keyboard shortcuts	键盘快捷键
+Language	语言
+Left	左
+Legacy · Balanced	旧版 · 平衡
+Legacy · Cool	旧版 · 凉爽
+Legacy · Extreme	旧版 · 极限
+Legacy · Performance	旧版 · 性能
+Legacy · Quiet	旧版 · 安静
+Let go during sleep	睡眠时释放控制
+Level	级别
+Light	浅色
+Loaded by another program. PawnIO is the safer choice.	由其他程序加载。PawnIO 更安全。
+Lower power, cooler chassis	降低功耗，机身更凉爽
+Maximum	最大
+Memory	内存
+Middle	中
+Needed by some models	部分机型需要
+New program	新建方案
+Next cooling mode	下一个散热模式
+No HP gaming BIOS found on this PC	此电脑未检测到 HP 游戏本 BIOS
+No change	不更改
+No matches	无匹配项
+No sensor driver. Install PawnIO (free) for every temperature and real fan speeds.	未安装传感器驱动。安装 PawnIO (免费) 可获取所有温度和实际风扇转速。
+Not installed	未安装
+Notifications	通知
+Now	当前
+OMEN key	OMEN 键
+Off	关闭
+OmenMon could not be closed	无法关闭 OmenMon
+OmenMon is running	OmenMon 正在运行
+OmenMon is running and keeps overruling the fan settings made here	OmenMon 正在运行，并持续覆盖此处的风扇设置
+OmenMon was closed and will no longer start with Windows	OmenMon 已关闭，且不再随 Windows 启动
+On battery	使用电池
+On the taskbar readout: the wheel changes the mode, a middle click toggles full speed. In the panel, keys 1-5 pick a mode.	在任务栏读数上：滚动滚轮切换模式，单击中键切换全速。在面板中按 1-5 键选择模式。
+Only try this if fan programs have no effect	仅在风扇方案无效时尝试
+Open HPilot	打开 HPilot
+Open quick panel	打开快捷面板
+Open settings file	打开设置文件
+Open window	打开窗口
+Other modes	其他模式
+Overview	概览
+PawnIO could not be installed; get it from pawnio.eu	无法安装 PawnIO；请从 pawnio.eu 获取
+PawnIO is installed	PawnIO 已安装
+Performance	性能
+Plugged in	已接通电源
+Preset name	预设名称
+Presets	预设
+Processor	处理器
+Program	方案
+Quick switching	快速切换
+Quit	退出
+Quit HPilot	退出 HPilot
+Raised TGP	提高 TGP
+Raised TGP with Dynamic Boost	提高 TGP 并启用 Dynamic Boost
+Refresh rate	刷新率
+Reload colour profile	重新加载颜色配置文件
+Requires a restart	需要重启
+Restarts Explorer and the NVIDIA service after switching to the discrete GPU	切换到独立 GPU 后重启资源管理器和 NVIDIA 服务
+Right	右
+Run a command	运行命令
+Run minimised	最小化运行
+Run the fan program at startup	启动时运行风扇方案
+Running on the BIOS alone. PawnIO adds every sensor and real fan speeds.	当前仅通过 BIOS 运行。PawnIO 可提供所有传感器数据和实际风扇转速。
+Runs in the background after you sign in	登录后在后台运行
+Same as Windows	跟随 Windows
+Save	保存
+Save name	保存名称
+Search…	搜索…
+Sensor driver	传感器驱动
+Sensors that drive fan programs	用于控制风扇方案的传感器
+Settings	设置
+Show on the taskbar	在任务栏显示
+Smooth curve	平滑曲线
+Some models accept further BIOS modes	部分机型支持更多 BIOS 模式
+Start with Windows	随 Windows 启动
+Startup	启动
+Storage 1	存储 1
+Storage 2	存储 2
+Switch display to	将显示输出切换至
+Target	目标
+Temperature in the tray icon	托盘图标显示温度
+Temperatures and fan speeds next to the clock	在时钟旁显示温度和风扇转速
+That did not work	操作未生效
+The BIOS accepted the command but the light did not change. On this model only the backlight key on the keyboard controls it.	BIOS 已接受命令，但灯光未变化。此机型只能通过键盘上的背光键控制灯光。
+The fans are going as fast as the hardware allows. They take about 10 seconds to get there.	风扇正以硬件允许的最高转速运行，约需 10 秒达到全速。
+The fans are off. At 75° HPilot returns to automatic control, and the fans restart when you quit.	风扇已关闭。温度达到 75° 时，HPilot 会恢复自动控制；退出时风扇会重新启动。
+The laptop got hot; the fans are running again	笔记本温度过高；风扇已恢复运行
+The speed applies when you let go; the fans take a few seconds to follow. At 97° it returns to automatic control.	松开后应用转速，风扇需几秒钟响应。温度达到 97° 时恢复自动控制。
+The temperature sensors stopped responding; back to automatic control	温度传感器停止响应；已恢复自动控制
+Theme	主题
+This fan speed was not enough; back to automatic control	此风扇转速不足以散热；已恢复自动控制
+This keyboard has no colour zones; the light can only be switched on and off.	此键盘无颜色分区；灯光仅支持开关。
+Turn display off	关闭屏幕
+Upper end of curves and sliders	曲线和滑块的上限
+When off, HPilot changes nothing until you do	关闭时，HPilot 会等待你操作后才更改设置
+When pressed	按下时
+Win+F9 next cooling mode · Win+F8 full speed · Win+F10 quick panel	Win+F9 下一个散热模式 · Win+F8 全速 · Win+F10 快捷面板
+With automatic control the laptop's own firmware decides the fan speed.	自动控制时，由笔记本自身固件决定风扇转速。
+Write speeds through the EC	通过 EC 写入转速
+Your OmenMon settings were found. Import them at the bottom of Settings.	已找到你的 OmenMon 设置。可在“设置”底部导入。

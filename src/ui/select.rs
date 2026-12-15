@@ -260,7 +260,13 @@ fn items(s: &State, kind: MenuKind) -> Vec<Item> {
         MenuKind::StartupGpu => list(&pages::gpu_labels(), c.startup_gpu_power as usize),
         MenuKind::Language => {
             let auto = t("Windows ile aynı", "Same as Windows");
-            list(&[auto, "Türkçe", "English"], c.language as usize)
+            let mut v = vec![plain(auto, c.language == "auto")];
+            v.extend(super::LANGUAGES.iter().map(|l| Item {
+                label: l.name.to_owned(),
+                note: l.code.to_uppercase(),
+                on: c.language == l.code,
+            }));
+            v
         }
         MenuKind::Theme => list(&pages::theme_labels(), c.theme as usize),
         MenuKind::KeyAction => list(&pages::key_labels(), c.key_action as usize),
@@ -274,7 +280,12 @@ fn choose(s: &mut State, kind: MenuKind, i: usize, items: &[Item]) {
         MenuKind::BatteryProgram if i == 0 => s.cfg.battery_program.clear(),
         MenuKind::BatteryProgram => s.cfg.battery_program = items[i].label.clone(),
         MenuKind::StartupGpu => s.cfg.startup_gpu_power = pages::GPU_LEVELS[i],
-        MenuKind::Language => s.cfg.language = [Choice::Auto, Choice::Tr, Choice::En][i],
+        MenuKind::Language => {
+            s.cfg.language = match i {
+                0 => "auto".into(),
+                i => super::LANGUAGES[i - 1].code.into(),
+            }
+        }
         MenuKind::Theme => s.cfg.theme = [Theme::Auto, Theme::Dark, Theme::Light][i],
         MenuKind::KeyAction => {
             s.cfg.key_action = [

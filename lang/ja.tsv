@@ -1,0 +1,174 @@
+ · Throttling	 · 性能制限中
+A fan program sets its own GPU power when it starts.	ファンプログラムの開始時に、そのプログラムのGPU電力設定が適用されます。
+About	バージョン情報
+Adapter fault	電源アダプターの異常
+Adapter underpowered	電源アダプターの電力不足
+Advanced Optimus brightness fix	Advanced Optimusの明るさ修正
+All	すべて
+All sensors are available	すべてのセンサーを利用できます
+Appearance and taskbar	外観とタスクバー
+Arguments	引数
+Automatic	自動
+Backlight	バックライト
+Balanced	バランス
+Base	基本
+Base TGP: coolest and quietest	基本TGP: 最も低温で静か
+Board	基板
+Both try to control the fans; only one should run	両方がファンを制御しようとしています。実行するのは片方だけにしてください
+Built on OmenMon's research. Not affiliated with HP.	OmenMonの研究に基づいて開発されています。HPとは関係ありません。
+CPU	CPU
+CPU fan	CPUファン
+CPU load	CPU使用率
+Change the graphics mode and restart the computer? Save your work first.	グラフィックスモードを変更してコンピューターを再起動しますか? 先に作業内容を保存してください。
+Chassis (IR)	筐体 (IR)
+Chipset	チップセット
+Choose…	選択…
+Close OmenMon	OmenMonを終了
+Colour profile reloaded	カラープロファイルを再読み込みしました
+Command	コマンド
+Connecting to the hardware…	ハードウェアに接続中…
+Constant	固定
+Continues after waking up	スリープ解除後も継続
+Continuous speed between curve points	カーブの点の間で速度を滑らかに変化
+Cool	冷却重視
+Cooling	冷却
+Cooling margin	冷却マージン
+Could not change the refresh rate	リフレッシュレートを変更できませんでした
+Could not read OmenMon.xml	OmenMon.xmlを読み込めませんでした
+Could not save the settings	設定を保存できませんでした
+Dark	ダーク
+Delete	削除
+Discrete GPU only	単体GPUのみ
+Display off	画面オフ
+Do nothing	何もしない
+Double-click: add point · Right-click: remove	ダブルクリック: 点を追加 · 右クリック: 削除
+Enter manual mode first	先に手動モードに切り替えてください
+Even power and noise for everyday use	普段使いに適した電力と静音性のバランス
+Fan behaviour	ファンの動作
+Fan mode	ファンモード
+Fan program	ファンプログラム
+Fan programs, colours and preferences	ファンプログラム、色、各種設定
+Fans	ファン
+GPU fan	GPUファン
+GPU power	GPU電力
+GPU power limit	GPU電力制限
+Graphics and display	グラフィックスと画面
+Graphics mode	グラフィックスモード
+Graphics, display	グラフィックス、画面
+HPilot needs the BIOS interface of OMEN and Victus laptops.	HPilotにはOMENおよびVictusノートPCのBIOSインターフェイスが必要です。
+High	高
+Higher power limits, faster fans	電力上限とファン速度を引き上げます
+Highest speed	最高速度
+Hottest	最高温度
+How far it must cool before the fans slow down	ファンが減速するまでに必要な温度の低下幅
+Hybrid	ハイブリッド
+Icon background	アイコンの背景
+Idle	アイドル
+Import	インポート
+Import settings	設定をインポート
+Install	インストール
+Install PawnIO	PawnIOをインストール
+Installing…	インストール中…
+Keep the window on top	常に手前に表示
+Key light	キー照明
+Keyboard	キーボード
+Keyboard shortcuts	キーボードショートカット
+Language	言語
+Left	左
+Legacy · Balanced	従来 · バランス
+Legacy · Cool	従来 · 冷却重視
+Legacy · Extreme	従来 · 最大性能
+Legacy · Performance	従来 · パフォーマンス
+Legacy · Quiet	従来 · 静音
+Let go during sleep	スリープ中は制御を解除
+Level	レベル
+Light	ライト
+Loaded by another program. PawnIO is the safer choice.	別のプログラムが読み込みました。PawnIOの方が安全です。
+Lower power, cooler chassis	電力を抑えて筐体の温度を下げます
+Maximum	最大
+Memory	メモリ
+Middle	中央
+Needed by some models	一部の機種で必要
+New program	新しいプログラム
+Next cooling mode	次の冷却モード
+No HP gaming BIOS found on this PC	このPCにHPゲーミングBIOSが見つかりません
+No change	変更なし
+No matches	一致する項目なし
+No sensor driver. Install PawnIO (free) for every temperature and real fan speeds.	センサードライバーがありません。PawnIO (無料) をインストールすると、すべての温度と実際のファン速度を取得できます。
+Not installed	未インストール
+Notifications	通知
+Now	現在
+OMEN key	OMENキー
+Off	オフ
+OmenMon could not be closed	OmenMonを終了できませんでした
+OmenMon is running	OmenMonが実行中です
+OmenMon is running and keeps overruling the fan settings made here	OmenMonが実行中で、ここでのファン設定を上書きし続けています
+OmenMon was closed and will no longer start with Windows	OmenMonを終了し、Windows起動時の自動実行を無効にしました
+On battery	バッテリー駆動
+On the taskbar readout: the wheel changes the mode, a middle click toggles full speed. In the panel, keys 1-5 pick a mode.	タスクバーの表示上でホイールを回すとモードを変更し、中央クリックで全速を切り替えます。パネルでは1-5キーでモードを選択できます。
+Only try this if fan programs have no effect	ファンプログラムが機能しない場合のみお試しください
+Open HPilot	HPilotを開く
+Open quick panel	クイックパネルを開く
+Open settings file	設定ファイルを開く
+Open window	ウィンドウを開く
+Other modes	その他のモード
+Overview	概要
+PawnIO could not be installed; get it from pawnio.eu	PawnIOをインストールできませんでした。pawnio.euから入手してください
+PawnIO is installed	PawnIOはインストール済みです
+Performance	パフォーマンス
+Plugged in	電源に接続
+Preset name	プリセット名
+Presets	プリセット
+Processor	プロセッサ
+Program	プログラム
+Quick switching	クイック切り替え
+Quit	終了
+Quit HPilot	HPilotを終了
+Raised TGP	TGP引き上げ
+Raised TGP with Dynamic Boost	TGP引き上げとDynamic Boost
+Refresh rate	リフレッシュレート
+Reload colour profile	カラープロファイルを再読み込み
+Requires a restart	再起動が必要
+Restarts Explorer and the NVIDIA service after switching to the discrete GPU	単体GPUへの切り替え後にエクスプローラーとNVIDIAサービスを再起動します
+Right	右
+Run a command	コマンドを実行
+Run minimised	最小化して起動
+Run the fan program at startup	起動時にファンプログラムを実行
+Running on the BIOS alone. PawnIO adds every sensor and real fan speeds.	BIOSのみで動作中です。PawnIOを導入すると、すべてのセンサーと実際のファン速度を取得できます。
+Runs in the background after you sign in	サインイン後にバックグラウンドで実行します
+Same as Windows	Windowsに合わせる
+Save	保存
+Save name	名前を保存
+Search…	検索…
+Sensor driver	センサードライバー
+Sensors that drive fan programs	ファンプログラムの制御に使うセンサー
+Settings	設定
+Show on the taskbar	タスクバーに表示
+Smooth curve	滑らかなカーブ
+Some models accept further BIOS modes	一部の機種は追加のBIOSモードに対応しています
+Start with Windows	Windows起動時に実行
+Startup	スタートアップ
+Storage 1	ストレージ 1
+Storage 2	ストレージ 2
+Switch display to	画面の切り替え先
+Target	目標
+Temperature in the tray icon	トレイアイコンに温度を表示
+Temperatures and fan speeds next to the clock	時計の横に温度とファン速度を表示
+That did not work	操作が反映されませんでした
+The BIOS accepted the command but the light did not change. On this model only the backlight key on the keyboard controls it.	BIOSはコマンドを受け付けましたが、照明は変わりませんでした。この機種ではキーボードのバックライトキーでのみ操作できます。
+The fans are going as fast as the hardware allows. They take about 10 seconds to get there.	ファンはハードウェアの最高速度で回転します。最高速度に達するまで約10秒かかります。
+The fans are off. At 75° HPilot returns to automatic control, and the fans restart when you quit.	ファンは停止中です。75°でHPilotが自動制御に戻り、終了時にもファンが再始動します。
+The laptop got hot; the fans are running again	ノートPCの温度が上がったため、ファンを再始動しました
+The speed applies when you let go; the fans take a few seconds to follow. At 97° it returns to automatic control.	操作を離すと速度が適用され、ファンは数秒で追従します。97°で自動制御に戻ります。
+The temperature sensors stopped responding; back to automatic control	温度センサーが応答しなくなったため、自動制御に戻しました
+Theme	テーマ
+This fan speed was not enough; back to automatic control	このファン速度では冷却が不十分なため、自動制御に戻しました
+This keyboard has no colour zones; the light can only be switched on and off.	このキーボードは色分けに対応していません。照明のオンとオフのみ切り替えられます。
+Turn display off	画面をオフにする
+Upper end of curves and sliders	カーブとスライダーの上限
+When off, HPilot changes nothing until you do	オフの場合、操作するまでHPilotは設定を変更しません
+When pressed	押したとき
+Win+F9 next cooling mode · Win+F8 full speed · Win+F10 quick panel	Win+F9 次の冷却モード · Win+F8 全速 · Win+F10 クイックパネル
+With automatic control the laptop's own firmware decides the fan speed.	自動制御では、ノートPCのファームウェアがファン速度を決定します。
+Write speeds through the EC	EC経由で速度を書き込む
+Your OmenMon settings were found. Import them at the bottom of Settings.	OmenMonの設定が見つかりました。「設定」の下部からインポートできます。

@@ -1,0 +1,174 @@
+ · Throttling	 · Drosselung
+A fan program sets its own GPU power when it starts.	Ein Lüfterprogramm legt beim Start seine eigene GPU-Leistung fest.
+About	Info
+Adapter fault	Netzteilfehler
+Adapter underpowered	Netzteil zu schwach
+Advanced Optimus brightness fix	Helligkeitskorrektur für Advanced Optimus
+All	Alle
+All sensors are available	Alle Sensoren sind verfügbar
+Appearance and taskbar	Darstellung und Taskleiste
+Arguments	Argumente
+Automatic	Automatisch
+Backlight	Hintergrundbeleuchtung
+Balanced	Ausbalanciert
+Base	Basis
+Base TGP: coolest and quietest	Basis-TGP: am kühlsten und leisesten
+Board	Mainboard
+Both try to control the fans; only one should run	Beide steuern die Lüfter; nur eines sollte laufen
+Built on OmenMon's research. Not affiliated with HP.	Basiert auf den Erkenntnissen von OmenMon. Keine Verbindung zu HP.
+CPU	CPU
+CPU fan	CPU-Lüfter
+CPU load	CPU-Auslastung
+Change the graphics mode and restart the computer? Save your work first.	Grafikmodus ändern und den Computer neu starten? Speichern Sie zuerst Ihre Arbeit.
+Chassis (IR)	Gehäuse (IR)
+Chipset	Chipsatz
+Choose…	Auswählen…
+Close OmenMon	OmenMon schließen
+Colour profile reloaded	Farbprofil neu geladen
+Command	Befehl
+Connecting to the hardware…	Verbindung zur Hardware wird hergestellt…
+Constant	Konstant
+Continues after waking up	Wird nach dem Aufwachen fortgesetzt
+Continuous speed between curve points	Stufenlose Drehzahl zwischen Kurvenpunkten
+Cool	Kühl
+Cooling	Kühlung
+Cooling margin	Abkühlspanne
+Could not change the refresh rate	Bildwiederholrate konnte nicht geändert werden
+Could not read OmenMon.xml	OmenMon.xml konnte nicht gelesen werden
+Could not save the settings	Einstellungen konnten nicht gespeichert werden
+Dark	Dunkel
+Delete	Löschen
+Discrete GPU only	Nur dedizierte GPU
+Display off	Bildschirm aus
+Do nothing	Nichts tun
+Double-click: add point · Right-click: remove	Doppelklick: Punkt hinzufügen · Rechtsklick: entfernen
+Enter manual mode first	Zuerst zum manuellen Modus wechseln
+Even power and noise for everyday use	Ausgewogene Leistung und Lautstärke im Alltag
+Fan behaviour	Lüfterverhalten
+Fan mode	Lüftermodus
+Fan program	Lüfterprogramm
+Fan programs, colours and preferences	Lüfterprogramme, Farben und Einstellungen
+Fans	Lüfter
+GPU fan	GPU-Lüfter
+GPU power	GPU-Leistung
+GPU power limit	GPU-Leistungsgrenze
+Graphics and display	Grafik und Bildschirm
+Graphics mode	Grafikmodus
+Graphics, display	Grafik, Bildschirm
+HPilot needs the BIOS interface of OMEN and Victus laptops.	HPilot benötigt die BIOS-Schnittstelle von OMEN- und Victus-Laptops.
+High	Hoch
+Higher power limits, faster fans	Höhere Leistungsgrenzen, schnellere Lüfter
+Highest speed	Höchste Drehzahl
+Hottest	Am heißesten
+How far it must cool before the fans slow down	Wie weit die Temperatur sinken muss, bevor die Lüfter langsamer werden
+Hybrid	Hybrid
+Icon background	Symbolhintergrund
+Idle	Leerlauf
+Import	Importieren
+Import settings	Einstellungen importieren
+Install	Installieren
+Install PawnIO	PawnIO installieren
+Installing…	Wird installiert…
+Keep the window on top	Fenster im Vordergrund halten
+Key light	Tastenbeleuchtung
+Keyboard	Tastatur
+Keyboard shortcuts	Tastenkombinationen
+Language	Sprache
+Left	Links
+Legacy · Balanced	Legacy · Ausbalanciert
+Legacy · Cool	Legacy · Kühl
+Legacy · Extreme	Legacy · Extrem
+Legacy · Performance	Legacy · Leistung
+Legacy · Quiet	Legacy · Leise
+Let go during sleep	Steuerung im Ruhezustand freigeben
+Level	Stufe
+Light	Hell
+Loaded by another program. PawnIO is the safer choice.	Von einem anderen Programm geladen. PawnIO ist die sicherere Wahl.
+Lower power, cooler chassis	Weniger Leistung, kühleres Gehäuse
+Maximum	Maximum
+Memory	Arbeitsspeicher
+Middle	Mitte
+Needed by some models	Für einige Modelle erforderlich
+New program	Neues Programm
+Next cooling mode	Nächster Kühlmodus
+No HP gaming BIOS found on this PC	Kein HP-Gaming-BIOS auf diesem PC gefunden
+No change	Keine Änderung
+No matches	Keine Treffer
+No sensor driver. Install PawnIO (free) for every temperature and real fan speeds.	Kein Sensortreiber. Installieren Sie PawnIO (kostenlos) für alle Temperaturen und tatsächlichen Lüfterdrehzahlen.
+Not installed	Nicht installiert
+Notifications	Benachrichtigungen
+Now	Jetzt
+OMEN key	OMEN-Taste
+Off	Aus
+OmenMon could not be closed	OmenMon konnte nicht geschlossen werden
+OmenMon is running	OmenMon läuft
+OmenMon is running and keeps overruling the fan settings made here	OmenMon läuft und überschreibt immer wieder die hier festgelegten Lüftereinstellungen
+OmenMon was closed and will no longer start with Windows	OmenMon wurde geschlossen und startet nicht mehr mit Windows
+On battery	Akkubetrieb
+On the taskbar readout: the wheel changes the mode, a middle click toggles full speed. In the panel, keys 1-5 pick a mode.	In der Taskleistenanzeige: Mausrad wechselt den Modus, Mittelklick schaltet die volle Drehzahl um. Im Schnellmenü wählen die Tasten 1-5 einen Modus.
+Only try this if fan programs have no effect	Nur versuchen, wenn Lüfterprogramme keine Wirkung haben
+Open HPilot	HPilot öffnen
+Open quick panel	Schnellmenü öffnen
+Open settings file	Einstellungsdatei öffnen
+Open window	Fenster öffnen
+Other modes	Weitere Modi
+Overview	Übersicht
+PawnIO could not be installed; get it from pawnio.eu	PawnIO konnte nicht installiert werden; laden Sie es von pawnio.eu herunter
+PawnIO is installed	PawnIO ist installiert
+Performance	Leistung
+Plugged in	Netzbetrieb
+Preset name	Vorlagenname
+Presets	Vorlagen
+Processor	Prozessor
+Program	Programm
+Quick switching	Schnellwechsel
+Quit	Beenden
+Quit HPilot	HPilot beenden
+Raised TGP	Erhöhte TGP
+Raised TGP with Dynamic Boost	Erhöhte TGP mit Dynamic Boost
+Refresh rate	Bildwiederholrate
+Reload colour profile	Farbprofil neu laden
+Requires a restart	Neustart erforderlich
+Restarts Explorer and the NVIDIA service after switching to the discrete GPU	Startet Explorer und den NVIDIA-Dienst nach dem Wechsel zur dedizierten GPU neu
+Right	Rechts
+Run a command	Befehl ausführen
+Run minimised	Minimiert starten
+Run the fan program at startup	Lüfterprogramm beim Start ausführen
+Running on the BIOS alone. PawnIO adds every sensor and real fan speeds.	Läuft nur über das BIOS. PawnIO ergänzt alle Sensoren und tatsächlichen Lüfterdrehzahlen.
+Runs in the background after you sign in	Läuft nach der Anmeldung im Hintergrund
+Same as Windows	Wie Windows
+Save	Speichern
+Save name	Name speichern
+Search…	Suchen…
+Sensor driver	Sensortreiber
+Sensors that drive fan programs	Sensoren zur Steuerung der Lüfterprogramme
+Settings	Einstellungen
+Show on the taskbar	In der Taskleiste anzeigen
+Smooth curve	Glatte Kurve
+Some models accept further BIOS modes	Einige Modelle unterstützen weitere BIOS-Modi
+Start with Windows	Mit Windows starten
+Startup	Autostart
+Storage 1	Laufwerk 1
+Storage 2	Laufwerk 2
+Switch display to	Bildschirm umschalten auf
+Target	Ziel
+Temperature in the tray icon	Temperatur im Infobereichssymbol
+Temperatures and fan speeds next to the clock	Temperaturen und Lüfterdrehzahlen neben der Uhr
+That did not work	Das hat nicht funktioniert
+The BIOS accepted the command but the light did not change. On this model only the backlight key on the keyboard controls it.	Das BIOS hat den Befehl angenommen, aber die Beleuchtung blieb unverändert. Bei diesem Modell lässt sie sich nur über die Beleuchtungstaste auf der Tastatur steuern.
+The fans are going as fast as the hardware allows. They take about 10 seconds to get there.	Die Lüfter laufen mit der höchsten von der Hardware erlaubten Drehzahl. Sie erreichen sie nach etwa 10 Sekunden.
+The fans are off. At 75° HPilot returns to automatic control, and the fans restart when you quit.	Die Lüfter sind aus. Bei 75° kehrt HPilot zur automatischen Steuerung zurück. Beim Beenden laufen die Lüfter wieder an.
+The laptop got hot; the fans are running again	Der Laptop wurde heiß; die Lüfter laufen wieder
+The speed applies when you let go; the fans take a few seconds to follow. At 97° it returns to automatic control.	Die Drehzahl wird beim Loslassen übernommen; die Lüfter folgen nach einigen Sekunden. Bei 97° wird wieder automatisch gesteuert.
+The temperature sensors stopped responding; back to automatic control	Die Temperatursensoren reagieren nicht mehr; zurück zur automatischen Steuerung
+Theme	Design
+This fan speed was not enough; back to automatic control	Diese Lüfterdrehzahl reichte nicht aus; zurück zur automatischen Steuerung
+This keyboard has no colour zones; the light can only be switched on and off.	Diese Tastatur hat keine Farbzonen; die Beleuchtung lässt sich nur ein- und ausschalten.
+Turn display off	Bildschirm ausschalten
+Upper end of curves and sliders	Obergrenze für Kurven und Schieberegler
+When off, HPilot changes nothing until you do	Wenn deaktiviert, ändert HPilot erst etwas, wenn Sie eingreifen
+When pressed	Beim Drücken
+Win+F9 next cooling mode · Win+F8 full speed · Win+F10 quick panel	Win+F9 nächster Kühlmodus · Win+F8 volle Drehzahl · Win+F10 Schnellmenü
+With automatic control the laptop's own firmware decides the fan speed.	Bei automatischer Steuerung bestimmt die Firmware des Laptops die Lüfterdrehzahl.
+Write speeds through the EC	Drehzahlen über den EC setzen
+Your OmenMon settings were found. Import them at the bottom of Settings.	Ihre OmenMon-Einstellungen wurden gefunden. Importieren Sie sie unten in den Einstellungen.

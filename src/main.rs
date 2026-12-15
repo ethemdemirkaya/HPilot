@@ -40,11 +40,15 @@ fn main() {
             _ => Page::Overview,
         })
     });
+    let language = args
+        .iter()
+        .find_map(|a| Some(a.strip_prefix("--lang=")?.to_owned()));
     let _ = app::run(Options {
         demo,
         background,
         page,
         panel: has("--panel"),
+        language,
     });
 }
 

@@ -658,9 +658,10 @@ pub fn restart_windows() {
         .spawn();
 }
 
-/// Whether Windows itself is shown in Turkish.
-pub fn ui_is_turkish() -> bool {
-    unsafe { windows::Win32::Globalization::GetUserDefaultUILanguage() & 0x3FF == 0x1F }
+/// Code of the language Windows is shown in, among those HPilot has.
+pub fn ui_language() -> String {
+    let id = unsafe { windows::Win32::Globalization::GetUserDefaultUILanguage() } & 0x3FF;
+    crate::ui::language_for(id).to_owned()
 }
 
 fn personalize(name: PCWSTR) -> Option<u32> {

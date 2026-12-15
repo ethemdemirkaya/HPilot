@@ -23,7 +23,7 @@ use super::gfx::{Canvas, Rect};
 use super::pages::{self, Page};
 use super::select::Select;
 use super::tray::{self, Tray, Widget};
-use super::{set_turkish, t, turkish};
+use super::{set_language, t, turkish};
 use crate::bios::{self, Colors, ComGuard};
 use crate::config::*;
 use crate::engine::{Cmd, Control, Engine, Link, Snapshot, lock};
@@ -289,6 +289,8 @@ pub struct Options {
     pub background: bool,
     pub page: Option<Page>,
     pub panel: bool,
+    /// Overrides the configured language for this run.
+    pub language: Option<String>,
 }
 
 pub fn run(o: Options) -> windows::core::Result<()> {
@@ -341,6 +343,9 @@ pub fn run(o: Options) -> windows::core::Result<()> {
         };
         if o.demo {
             cfg.notifications = false;
+        }
+        if let Some(l) = o.language {
+            cfg.language = l;
         }
         apply_language(&cfg);
         let engine = Engine::start(cfg.clone(), o.demo, || post(WM_ENGINE, 0));
@@ -458,11 +463,7 @@ pub fn run(o: Options) -> windows::core::Result<()> {
 }
 
 fn apply_language(c: &Config) {
-    set_turkish(match c.language {
-        Choice::Auto => os::ui_is_turkish(),
-        Choice::Tr => true,
-        Choice::En => false,
-    });
+    set_language(&c.language);
 }
 
 fn taskbar_created() -> u32 {

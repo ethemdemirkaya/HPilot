@@ -8,15 +8,6 @@ use crate::bios::Colors;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
-pub enum Choice {
-    #[default]
-    Auto,
-    Tr,
-    En,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
 pub enum Theme {
     #[default]
     Auto,
@@ -135,7 +126,8 @@ pub struct Sensor {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Config {
-    pub language: Choice,
+    /// A code such as "de", or "auto" for the language of Windows.
+    pub language: String,
     pub theme: Theme,
     /// Apply `default_program` and `startup_gpu_power` when HPilot starts.
     pub apply_on_start: bool,
@@ -207,7 +199,7 @@ impl Default for Config {
             colors: c.into(),
         };
         Self {
-            language: Choice::Auto,
+            language: "auto".into(),
             theme: Theme::Auto,
             apply_on_start: false,
             default_program: "Power".into(),

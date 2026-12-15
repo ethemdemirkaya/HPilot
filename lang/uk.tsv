@@ -1,0 +1,174 @@
+ · Throttling	 · Тротлінг
+A fan program sets its own GPU power when it starts.	Програма вентиляторів задає власну потужність GPU під час запуску.
+About	Про програму
+Adapter fault	Несправність адаптера
+Adapter underpowered	Недостатня потужність адаптера
+Advanced Optimus brightness fix	Виправлення яскравості Advanced Optimus
+All	Усі
+All sensors are available	Усі датчики доступні
+Appearance and taskbar	Вигляд і панель завдань
+Arguments	Аргументи
+Automatic	Автоматично
+Backlight	Підсвічування
+Balanced	Збалансований
+Base	Базовий
+Base TGP: coolest and quietest	Базовий TGP: найнижчі нагрів і шум
+Board	Плата
+Both try to control the fans; only one should run	Обидві програми керують вентиляторами; має працювати лише одна
+Built on OmenMon's research. Not affiliated with HP.	На основі досліджень OmenMon. Не пов’язано з HP.
+CPU	CPU
+CPU fan	Вентилятор CPU
+CPU load	Завантаження CPU
+Change the graphics mode and restart the computer? Save your work first.	Змінити режим графіки й перезавантажити комп’ютер? Спочатку збережіть роботу.
+Chassis (IR)	Корпус (IR)
+Chipset	Чипсет
+Choose…	Вибрати…
+Close OmenMon	Закрити OmenMon
+Colour profile reloaded	Колірний профіль перезавантажено
+Command	Команда
+Connecting to the hardware…	Підключення до обладнання…
+Constant	Постійна
+Continues after waking up	Продовжує роботу після пробудження
+Continuous speed between curve points	Плавна зміна швидкості між точками кривої
+Cool	Прохолодний
+Cooling	Охолодження
+Cooling margin	Запас охолодження
+Could not change the refresh rate	Не вдалося змінити частоту оновлення
+Could not read OmenMon.xml	Не вдалося прочитати OmenMon.xml
+Could not save the settings	Не вдалося зберегти налаштування
+Dark	Темна
+Delete	Видалити
+Discrete GPU only	Лише дискретний GPU
+Display off	Екран вимкнено
+Do nothing	Нічого не робити
+Double-click: add point · Right-click: remove	Подвійне клацання: додати точку · Правою кнопкою: видалити
+Enter manual mode first	Спочатку ввімкніть ручний режим
+Even power and noise for everyday use	Баланс потужності й шуму для щоденного використання
+Fan behaviour	Робота вентиляторів
+Fan mode	Режим вентиляторів
+Fan program	Програма вентиляторів
+Fan programs, colours and preferences	Програми вентиляторів, кольори й налаштування
+Fans	Вентилятори
+GPU fan	Вентилятор GPU
+GPU power	Потужність GPU
+GPU power limit	Ліміт потужності GPU
+Graphics and display	Графіка й екран
+Graphics mode	Режим графіки
+Graphics, display	Графіка, екран
+HPilot needs the BIOS interface of OMEN and Victus laptops.	Для HPilot потрібен інтерфейс BIOS ноутбуків OMEN і Victus.
+High	Високий
+Higher power limits, faster fans	Вищі ліміти потужності, швидші вентилятори
+Highest speed	Найвища швидкість
+Hottest	Найгарячіший
+How far it must cool before the fans slow down	Наскільки має знизитися температура, перш ніж вентилятори сповільняться
+Hybrid	Гібридний
+Icon background	Тло піктограми
+Idle	Простій
+Import	Імпортувати
+Import settings	Імпортувати налаштування
+Install	Інсталювати
+Install PawnIO	Інсталювати PawnIO
+Installing…	Інсталяція…
+Keep the window on top	Поверх інших вікон
+Key light	Підсвічування клавіш
+Keyboard	Клавіатура
+Keyboard shortcuts	Сполучення клавіш
+Language	Мова
+Left	Ліворуч
+Legacy · Balanced	Застарілий · Збалансований
+Legacy · Cool	Застарілий · Прохолодний
+Legacy · Extreme	Застарілий · Екстремальний
+Legacy · Performance	Застарілий · Продуктивний
+Legacy · Quiet	Застарілий · Тихий
+Let go during sleep	Відпускати керування під час сну
+Level	Рівень
+Light	Світла
+Loaded by another program. PawnIO is the safer choice.	Завантажено іншою програмою. PawnIO — безпечніший вибір.
+Lower power, cooler chassis	Нижча потужність, прохолодніший корпус
+Maximum	Максимум
+Memory	Пам’ять
+Middle	Посередині
+Needed by some models	Потрібно для деяких моделей
+New program	Нова програма
+Next cooling mode	Наступний режим охолодження
+No HP gaming BIOS found on this PC	На цьому ПК не знайдено ігрового BIOS HP
+No change	Без змін
+No matches	Збігів немає
+No sensor driver. Install PawnIO (free) for every temperature and real fan speeds.	Немає драйвера датчиків. Інсталюйте PawnIO (безкоштовно), щоб бачити всі температури й фактичні швидкості вентиляторів.
+Not installed	Не інстальовано
+Notifications	Сповіщення
+Now	Зараз
+OMEN key	Клавіша OMEN
+Off	Вимкнено
+OmenMon could not be closed	Не вдалося закрити OmenMon
+OmenMon is running	OmenMon працює
+OmenMon is running and keeps overruling the fan settings made here	OmenMon працює й постійно перевизначає задані тут налаштування вентиляторів
+OmenMon was closed and will no longer start with Windows	OmenMon закрито, і він більше не запускатиметься разом із Windows
+On battery	Від батареї
+On the taskbar readout: the wheel changes the mode, a middle click toggles full speed. In the panel, keys 1-5 pick a mode.	На індикаторі панелі завдань: коліщатко змінює режим, середня кнопка перемикає повну швидкість. На панелі клавіші 1-5 вибирають режим.
+Only try this if fan programs have no effect	Спробуйте, лише якщо програми вентиляторів не діють
+Open HPilot	Відкрити HPilot
+Open quick panel	Відкрити швидку панель
+Open settings file	Відкрити файл налаштувань
+Open window	Відкрити вікно
+Other modes	Інші режими
+Overview	Огляд
+PawnIO could not be installed; get it from pawnio.eu	Не вдалося інсталювати PawnIO; завантажте його з pawnio.eu
+PawnIO is installed	PawnIO інстальовано
+Performance	Продуктивний
+Plugged in	Від мережі
+Preset name	Назва профілю
+Presets	Профілі
+Processor	Процесор
+Program	Програма
+Quick switching	Швидке перемикання
+Quit	Вийти
+Quit HPilot	Вийти з HPilot
+Raised TGP	Підвищений TGP
+Raised TGP with Dynamic Boost	Підвищений TGP із Dynamic Boost
+Refresh rate	Частота оновлення
+Reload colour profile	Перезавантажити колірний профіль
+Requires a restart	Потрібне перезавантаження
+Restarts Explorer and the NVIDIA service after switching to the discrete GPU	Перезапускає Провідник і службу NVIDIA після переходу на дискретний GPU
+Right	Праворуч
+Run a command	Виконати команду
+Run minimised	Запускати згорнутим
+Run the fan program at startup	Запускати програму вентиляторів під час запуску
+Running on the BIOS alone. PawnIO adds every sensor and real fan speeds.	Працює лише через BIOS. PawnIO додає всі датчики й фактичні швидкості вентиляторів.
+Runs in the background after you sign in	Працює у фоні після входу в систему
+Same as Windows	Як у Windows
+Save	Зберегти
+Save name	Зберегти назву
+Search…	Пошук…
+Sensor driver	Драйвер датчиків
+Sensors that drive fan programs	Датчики для керування програмами вентиляторів
+Settings	Налаштування
+Show on the taskbar	Показувати на панелі завдань
+Smooth curve	Плавна крива
+Some models accept further BIOS modes	Деякі моделі підтримують додаткові режими BIOS
+Start with Windows	Запускати разом із Windows
+Startup	Запуск
+Storage 1	Накопичувач 1
+Storage 2	Накопичувач 2
+Switch display to	Перемкнути екран на
+Target	Ціль
+Temperature in the tray icon	Температура на піктограмі в треї
+Temperatures and fan speeds next to the clock	Температури й швидкості вентиляторів біля годинника
+That did not work	Не вдалося
+The BIOS accepted the command but the light did not change. On this model only the backlight key on the keyboard controls it.	BIOS прийняв команду, але підсвічування не змінилося. На цій моделі ним керує лише клавіша підсвічування на клавіатурі.
+The fans are going as fast as the hardware allows. They take about 10 seconds to get there.	Вентилятори працюють на максимально можливій швидкості. Вони досягають її приблизно за 10 секунд.
+The fans are off. At 75° HPilot returns to automatic control, and the fans restart when you quit.	Вентилятори вимкнено. За 75° HPilot повертає автоматичне керування, а після виходу з програми вентилятори запускаються знову.
+The laptop got hot; the fans are running again	Ноутбук нагрівся; вентилятори знову працюють
+The speed applies when you let go; the fans take a few seconds to follow. At 97° it returns to automatic control.	Швидкість застосовується, коли ви відпускаєте повзунок; вентилятори реагують за кілька секунд. За 97° відновлюється автоматичне керування.
+The temperature sensors stopped responding; back to automatic control	Датчики температури не відповідають; відновлено автоматичне керування
+Theme	Тема
+This fan speed was not enough; back to automatic control	Цієї швидкості вентиляторів недостатньо; відновлено автоматичне керування
+This keyboard has no colour zones; the light can only be switched on and off.	Ця клавіатура не має колірних зон; підсвічування можна лише вмикати й вимикати.
+Turn display off	Вимкнути екран
+Upper end of curves and sliders	Верхня межа кривих і повзунків
+When off, HPilot changes nothing until you do	Якщо вимкнено, HPilot нічого не змінює без ваших дій
+When pressed	У разі натискання
+Win+F9 next cooling mode · Win+F8 full speed · Win+F10 quick panel	Win+F9 наступний режим охолодження · Win+F8 повна швидкість · Win+F10 швидка панель
+With automatic control the laptop's own firmware decides the fan speed.	За автоматичного керування швидкість вентиляторів визначає вбудоване ПЗ ноутбука.
+Write speeds through the EC	Задавати швидкості через EC
+Your OmenMon settings were found. Import them at the bottom of Settings.	Знайдено ваші налаштування OmenMon. Імпортуйте їх унизу сторінки налаштувань.

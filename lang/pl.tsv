@@ -1,0 +1,174 @@
+ · Throttling	 · Ograniczanie wydajności
+A fan program sets its own GPU power when it starts.	Program wentylatorów ustawia własną moc GPU przy uruchomieniu.
+About	Informacje
+Adapter fault	Błąd zasilacza
+Adapter underpowered	Zbyt słaby zasilacz
+Advanced Optimus brightness fix	Korekta jasności Advanced Optimus
+All	Wszystkie
+All sensors are available	Wszystkie czujniki są dostępne
+Appearance and taskbar	Wygląd i pasek zadań
+Arguments	Argumenty
+Automatic	Automatyczny
+Backlight	Podświetlenie
+Balanced	Zrównoważony
+Base	Podstawowy
+Base TGP: coolest and quietest	Podstawowy TGP: najchłodniej i najciszej
+Board	Płyta
+Both try to control the fans; only one should run	Oba próbują sterować wentylatorami; uruchom tylko jeden
+Built on OmenMon's research. Not affiliated with HP.	Na podstawie badań OmenMon. Brak powiązań z HP.
+CPU	CPU
+CPU fan	Wentylator CPU
+CPU load	Obciążenie CPU
+Change the graphics mode and restart the computer? Save your work first.	Zmienić tryb grafiki i uruchomić komputer ponownie? Najpierw zapisz swoją pracę.
+Chassis (IR)	Obudowa (IR)
+Chipset	Chipset
+Choose…	Wybierz…
+Close OmenMon	Zamknij OmenMon
+Colour profile reloaded	Profil kolorów wczytany ponownie
+Command	Polecenie
+Connecting to the hardware…	Łączenie ze sprzętem…
+Constant	Stała
+Continues after waking up	Kontynuuj po wybudzeniu
+Continuous speed between curve points	Płynna zmiana obrotów między punktami krzywej
+Cool	Chłodny
+Cooling	Chłodzenie
+Cooling margin	Margines chłodzenia
+Could not change the refresh rate	Nie udało się zmienić częstotliwości odświeżania
+Could not read OmenMon.xml	Nie udało się odczytać OmenMon.xml
+Could not save the settings	Nie udało się zapisać ustawień
+Dark	Ciemny
+Delete	Usuń
+Discrete GPU only	Tylko dedykowany GPU
+Display off	Ekran wyłączony
+Do nothing	Nic nie rób
+Double-click: add point · Right-click: remove	Dwuklik: dodaj punkt · Prawy przycisk: usuń
+Enter manual mode first	Najpierw włącz tryb ręczny
+Even power and noise for everyday use	Równowaga mocy i hałasu na co dzień
+Fan behaviour	Działanie wentylatorów
+Fan mode	Tryb wentylatorów
+Fan program	Program wentylatorów
+Fan programs, colours and preferences	Programy wentylatorów, kolory i preferencje
+Fans	Wentylatory
+GPU fan	Wentylator GPU
+GPU power	Moc GPU
+GPU power limit	Limit mocy GPU
+Graphics and display	Grafika i ekran
+Graphics mode	Tryb grafiki
+Graphics, display	Grafika, ekran
+HPilot needs the BIOS interface of OMEN and Victus laptops.	HPilot wymaga interfejsu BIOS laptopów OMEN i Victus.
+High	Wysoki
+Higher power limits, faster fans	Wyższe limity mocy, szybsze wentylatory
+Highest speed	Najwyższe obroty
+Hottest	Najcieplejszy
+How far it must cool before the fans slow down	O ile temperatura musi spaść, aby wentylatory zwolniły
+Hybrid	Hybrydowy
+Icon background	Tło ikony
+Idle	Bezczynność
+Import	Importuj
+Import settings	Importuj ustawienia
+Install	Zainstaluj
+Install PawnIO	Zainstaluj PawnIO
+Installing…	Instalowanie…
+Keep the window on top	Zawsze na wierzchu
+Key light	Podświetlenie klawiszy
+Keyboard	Klawiatura
+Keyboard shortcuts	Skróty klawiszowe
+Language	Język
+Left	Lewy
+Legacy · Balanced	Starszy · Zrównoważony
+Legacy · Cool	Starszy · Chłodny
+Legacy · Extreme	Starszy · Ekstremalny
+Legacy · Performance	Starszy · Wydajny
+Legacy · Quiet	Starszy · Cichy
+Let go during sleep	Zwolnij sterowanie podczas uśpienia
+Level	Poziom
+Light	Jasny
+Loaded by another program. PawnIO is the safer choice.	Załadowany przez inny program. PawnIO to bezpieczniejszy wybór.
+Lower power, cooler chassis	Mniejsza moc, chłodniejsza obudowa
+Maximum	Maksimum
+Memory	Pamięć
+Middle	Środek
+Needed by some models	Wymagane przez niektóre modele
+New program	Nowy program
+Next cooling mode	Następny tryb chłodzenia
+No HP gaming BIOS found on this PC	Nie znaleziono BIOS do gier HP na tym komputerze
+No change	Bez zmian
+No matches	Brak wyników
+No sensor driver. Install PawnIO (free) for every temperature and real fan speeds.	Brak sterownika czujników. Zainstaluj PawnIO (bezpłatny), aby odczytać wszystkie temperatury i rzeczywiste obroty wentylatorów.
+Not installed	Nie zainstalowano
+Notifications	Powiadomienia
+Now	Teraz
+OMEN key	Klawisz OMEN
+Off	Wył.
+OmenMon could not be closed	Nie udało się zamknąć OmenMon
+OmenMon is running	OmenMon jest uruchomiony
+OmenMon is running and keeps overruling the fan settings made here	OmenMon jest uruchomiony i stale nadpisuje wprowadzane tu ustawienia wentylatorów
+OmenMon was closed and will no longer start with Windows	OmenMon został zamknięty i nie będzie już uruchamiany z Windows
+On battery	Na baterii
+On the taskbar readout: the wheel changes the mode, a middle click toggles full speed. In the panel, keys 1-5 pick a mode.	Na wskaźniku na pasku zadań: kółko zmienia tryb, środkowy przycisk przełącza pełne obroty. W panelu klawisze 1-5 wybierają tryb.
+Only try this if fan programs have no effect	Wypróbuj tylko wtedy, gdy programy wentylatorów nie działają
+Open HPilot	Otwórz HPilot
+Open quick panel	Otwórz szybki panel
+Open settings file	Otwórz plik ustawień
+Open window	Otwórz okno
+Other modes	Inne tryby
+Overview	Przegląd
+PawnIO could not be installed; get it from pawnio.eu	Nie udało się zainstalować PawnIO; pobierz go z pawnio.eu
+PawnIO is installed	PawnIO jest zainstalowany
+Performance	Wydajność
+Plugged in	Podłączono zasilacz
+Preset name	Nazwa profilu
+Presets	Profile
+Processor	Procesor
+Program	Program
+Quick switching	Szybkie przełączanie
+Quit	Zakończ
+Quit HPilot	Zakończ HPilot
+Raised TGP	Podwyższony TGP
+Raised TGP with Dynamic Boost	Podwyższony TGP z Dynamic Boost
+Refresh rate	Odświeżanie
+Reload colour profile	Wczytaj ponownie profil kolorów
+Requires a restart	Wymaga ponownego uruchomienia
+Restarts Explorer and the NVIDIA service after switching to the discrete GPU	Ponownie uruchamia Eksplorator i usługę NVIDIA po przełączeniu na dedykowany GPU
+Right	Prawy
+Run a command	Uruchom polecenie
+Run minimised	Uruchom zminimalizowany
+Run the fan program at startup	Uruchom program wentylatorów przy starcie
+Running on the BIOS alone. PawnIO adds every sensor and real fan speeds.	Działa tylko przez BIOS. PawnIO dodaje wszystkie czujniki i rzeczywiste obroty wentylatorów.
+Runs in the background after you sign in	Działa w tle po zalogowaniu
+Same as Windows	Jak w Windows
+Save	Zapisz
+Save name	Zapisz nazwę
+Search…	Szukaj…
+Sensor driver	Sterownik czujników
+Sensors that drive fan programs	Czujniki sterujące programami wentylatorów
+Settings	Ustawienia
+Show on the taskbar	Pokaż na pasku zadań
+Smooth curve	Płynna krzywa
+Some models accept further BIOS modes	Niektóre modele obsługują dodatkowe tryby BIOS
+Start with Windows	Uruchamiaj z Windows
+Startup	Uruchamianie
+Storage 1	Dysk 1
+Storage 2	Dysk 2
+Switch display to	Przełącz ekran na
+Target	Cel
+Temperature in the tray icon	Temperatura na ikonie w zasobniku
+Temperatures and fan speeds next to the clock	Temperatury i obroty wentylatorów obok zegara
+That did not work	Nie powiodło się
+The BIOS accepted the command but the light did not change. On this model only the backlight key on the keyboard controls it.	BIOS przyjął polecenie, ale podświetlenie się nie zmieniło. W tym modelu steruje nim tylko klawisz podświetlenia na klawiaturze.
+The fans are going as fast as the hardware allows. They take about 10 seconds to get there.	Wentylatory pracują z maksymalną prędkością obsługiwaną przez sprzęt. Osiągają ją po około 10 sekundach.
+The fans are off. At 75° HPilot returns to automatic control, and the fans restart when you quit.	Wentylatory są wyłączone. Przy 75° HPilot przywraca sterowanie automatyczne, a po zamknięciu aplikacji wentylatory włączą się ponownie.
+The laptop got hot; the fans are running again	Laptop się nagrzał; wentylatory znów pracują
+The speed applies when you let go; the fans take a few seconds to follow. At 97° it returns to automatic control.	Obroty są ustawiane po zwolnieniu suwaka; wentylatory reagują po kilku sekundach. Przy 97° zostaje przywrócone sterowanie automatyczne.
+The temperature sensors stopped responding; back to automatic control	Czujniki temperatury przestały odpowiadać; przywrócono sterowanie automatyczne
+Theme	Motyw
+This fan speed was not enough; back to automatic control	Te obroty wentylatorów nie wystarczyły; przywrócono sterowanie automatyczne
+This keyboard has no colour zones; the light can only be switched on and off.	Ta klawiatura nie ma stref kolorów; podświetlenie można tylko włączać i wyłączać.
+Turn display off	Wyłącz ekran
+Upper end of curves and sliders	Górna granica krzywych i suwaków
+When off, HPilot changes nothing until you do	Gdy wyłączone, HPilot nic nie zmienia, dopóki nie zrobisz tego samodzielnie
+When pressed	Po naciśnięciu
+Win+F9 next cooling mode · Win+F8 full speed · Win+F10 quick panel	Win+F9 następny tryb chłodzenia · Win+F8 pełne obroty · Win+F10 szybki panel
+With automatic control the laptop's own firmware decides the fan speed.	W trybie automatycznym oprogramowanie układowe laptopa ustala obroty wentylatorów.
+Write speeds through the EC	Ustawiaj obroty przez EC
+Your OmenMon settings were found. Import them at the bottom of Settings.	Znaleziono ustawienia OmenMon. Zaimportuj je na dole strony Ustawienia.

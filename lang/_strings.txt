@@ -1,0 +1,174 @@
+ · Throttling
+A fan program sets its own GPU power when it starts.
+About
+Adapter fault
+Adapter underpowered
+Advanced Optimus brightness fix
+All
+All sensors are available
+Appearance and taskbar
+Arguments
+Automatic
+Backlight
+Balanced
+Base
+Base TGP: coolest and quietest
+Board
+Both try to control the fans; only one should run
+Built on OmenMon's research. Not affiliated with HP.
+CPU
+CPU fan
+CPU load
+Change the graphics mode and restart the computer? Save your work first.
+Chassis (IR)
+Chipset
+Choose…
+Close OmenMon
+Colour profile reloaded
+Command
+Connecting to the hardware…
+Constant
+Continues after waking up
+Continuous speed between curve points
+Cool
+Cooling
+Cooling margin
+Could not change the refresh rate
+Could not read OmenMon.xml
+Could not save the settings
+Dark
+Delete
+Discrete GPU only
+Display off
+Do nothing
+Double-click: add point · Right-click: remove
+Enter manual mode first
+Even power and noise for everyday use
+Fan behaviour
+Fan mode
+Fan program
+Fan programs, colours and preferences
+Fans
+GPU fan
+GPU power
+GPU power limit
+Graphics and display
+Graphics mode
+Graphics, display
+HPilot needs the BIOS interface of OMEN and Victus laptops.
+High
+Higher power limits, faster fans
+Highest speed
+Hottest
+How far it must cool before the fans slow down
+Hybrid
+Icon background
+Idle
+Import
+Import settings
+Install
+Install PawnIO
+Installing…
+Keep the window on top
+Key light
+Keyboard
+Keyboard shortcuts
+Language
+Left
+Legacy · Balanced
+Legacy · Cool
+Legacy · Extreme
+Legacy · Performance
+Legacy · Quiet
+Let go during sleep
+Level
+Light
+Loaded by another program. PawnIO is the safer choice.
+Lower power, cooler chassis
+Maximum
+Memory
+Middle
+Needed by some models
+New program
+Next cooling mode
+No HP gaming BIOS found on this PC
+No change
+No matches
+No sensor driver. Install PawnIO (free) for every temperature and real fan speeds.
+Not installed
+Notifications
+Now
+OMEN key
+Off
+OmenMon could not be closed
+OmenMon is running
+OmenMon is running and keeps overruling the fan settings made here
+OmenMon was closed and will no longer start with Windows
+On battery
+On the taskbar readout: the wheel changes the mode, a middle click toggles full speed. In the panel, keys 1-5 pick a mode.
+Only try this if fan programs have no effect
+Open HPilot
+Open quick panel
+Open settings file
+Open window
+Other modes
+Overview
+PawnIO could not be installed; get it from pawnio.eu
+PawnIO is installed
+Performance
+Plugged in
+Preset name
+Presets
+Processor
+Program
+Quick switching
+Quit
+Quit HPilot
+Raised TGP
+Raised TGP with Dynamic Boost
+Refresh rate
+Reload colour profile
+Requires a restart
+Restarts Explorer and the NVIDIA service after switching to the discrete GPU
+Right
+Run a command
+Run minimised
+Run the fan program at startup
+Running on the BIOS alone. PawnIO adds every sensor and real fan speeds.
+Runs in the background after you sign in
+Same as Windows
+Save
+Save name
+Search…
+Sensor driver
+Sensors that drive fan programs
+Settings
+Show on the taskbar
+Smooth curve
+Some models accept further BIOS modes
+Start with Windows
+Startup
+Storage 1
+Storage 2
+Switch display to
+Target
+Temperature in the tray icon
+Temperatures and fan speeds next to the clock
+That did not work
+The BIOS accepted the command but the light did not change. On this model only the backlight key on the keyboard controls it.
+The fans are going as fast as the hardware allows. They take about 10 seconds to get there.
+The fans are off. At 75° HPilot returns to automatic control, and the fans restart when you quit.
+The laptop got hot; the fans are running again
+The speed applies when you let go; the fans take a few seconds to follow. At 97° it returns to automatic control.
+The temperature sensors stopped responding; back to automatic control
+Theme
+This fan speed was not enough; back to automatic control
+This keyboard has no colour zones; the light can only be switched on and off.
+Turn display off
+Upper end of curves and sliders
+When off, HPilot changes nothing until you do
+When pressed
+Win+F9 next cooling mode · Win+F8 full speed · Win+F10 quick panel
+With automatic control the laptop's own firmware decides the fan speed.
+Write speeds through the EC
+Your OmenMon settings were found. Import them at the bottom of Settings.
